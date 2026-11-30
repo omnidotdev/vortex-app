@@ -53,6 +53,7 @@ Run these before pushing; CI enforces the same set.
 | `bun test:coverage` | Unit tests with coverage |
 | `bun test:e2e` | Playwright E2E tests (`bunx playwright install` first) |
 | `bun test:e2e:ui` | E2E tests with the Playwright UI |
+| `bun brand:sync` | Pull the Vortex logo, favicons, and app icons from the Omni product catalog into `public/brand/` (commit the result and `public/favicon.ico`) |
 
 ## Deployment
 

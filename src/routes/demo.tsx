@@ -561,7 +561,7 @@ function DemoPage() {
       <div className="z-20 flex items-center justify-between border-b bg-background/80 px-4 py-2 backdrop-blur-sm">
         <div className="flex items-center gap-3">
           <Link to="/" className="flex items-center gap-2 hover:opacity-80">
-            <img src="/logo.png" alt="Vortex" className="h-6 w-6" />
+            <img src="/brand/mark.svg" alt="Vortex" className="h-6 w-6" />
           </Link>
           <div className="h-5 w-px bg-border" />
           <div className="flex items-center gap-1.5">

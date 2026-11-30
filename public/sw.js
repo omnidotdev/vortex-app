@@ -2,10 +2,10 @@ const CACHE_NAME = "vortex-v1";
 const urlsToCache = [
   "/",
   "/site.webmanifest",
-  "/logo.png",
-  "/icon-192.png",
-  "/icon-512.png",
-  "/favicon.ico",
+  "/brand/mark.svg",
+  "/brand/icon-192.png",
+  "/brand/icon-512.png",
+  "/brand/favicon.ico",
 ];
 
 // Install event - cache resources
