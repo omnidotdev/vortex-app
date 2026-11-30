@@ -12,6 +12,9 @@ COPY . .
 # Client-side VITE_ vars are baked from .env.production at build time (Vite reads
 # import.meta.env in production mode), not from Docker ARGs, which Fractal does
 # not pass. Keep public URLs in .env.production and never bake secrets
+# The built commit becomes the build id (thornberry appBuildId), so a tab
+# left open across a deploy can tell it is behind
+ARG GIT_SHA=unknown
 RUN bun run build
 
 # TODO: Switch back to Bun runtime once module resolution is fixed
