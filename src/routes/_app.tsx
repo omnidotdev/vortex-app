@@ -204,10 +204,8 @@ function MobileHeader() {
         to="/workspaces"
         className="flex items-center gap-2 hover:opacity-80"
       >
-        <LogoLockup
-          logo={<img src="/logo.png" alt="Vortex" className="h-6 w-6" />}
-          name="Vortex"
-        />
+        {/* Mark defaults to the synced catalog logo at /brand/mark.svg (`bun brand:sync`) */}
+        <LogoLockup name="Vortex" />
         <span className="rounded bg-primary/10 px-1.5 py-0.5 font-medium text-primary text-xs dark:text-primary-300">
           Early Access
         </span>
@@ -232,16 +230,7 @@ function MobileHeader() {
                       className="flex min-w-0 items-center gap-2 hover:opacity-80"
                       onClick={() => setOpen(false)}
                     >
-                      <LogoLockup
-                        logo={
-                          <img
-                            src="/logo.png"
-                            alt="Vortex"
-                            className="h-6 w-6 shrink-0"
-                          />
-                        }
-                        name="Vortex"
-                      />
+                      <LogoLockup name="Vortex" />
                       <span className="shrink-0 rounded bg-primary/10 px-1.5 py-0.5 font-medium text-primary text-xs dark:text-primary-300">
                         Early Access
                       </span>
@@ -470,10 +459,7 @@ function AppSidebar() {
             to="/workspaces"
             className="flex items-center gap-2 hover:opacity-80"
           >
-            <LogoLockup
-              logo={<img src="/logo.png" alt="Vortex" className="h-6 w-6" />}
-              name="Vortex"
-            />
+            <LogoLockup name="Vortex" />
             <span className="rounded bg-primary/10 px-1.5 py-0.5 font-medium text-primary text-xs dark:text-primary-300">
               Early Access
             </span>

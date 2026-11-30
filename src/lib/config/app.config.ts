@@ -2,6 +2,9 @@
  * Application configuration.
  */
 const app = {
+  // Product id in the omni-api catalog SSOT (`catalog/products.ts` `id`).
+  // `bun brand:sync` pulls this product's logo kit into `public/brand`
+  productId: "vortex",
   name: "Vortex",
   // Product symbol, mirrors the omni-api catalog SSOT (`catalog/products.ts`
   // vortex `icon`). Used in the "Made with <symbol> by Omni" footer credit.

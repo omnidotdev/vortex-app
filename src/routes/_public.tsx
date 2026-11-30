@@ -51,7 +51,7 @@ function PublicLayout() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex h-16 items-center justify-between">
               <Link to="/" className="flex items-center gap-2 hover:opacity-80">
-                <img src="/logo.png" alt="Vortex" className="h-7 w-7" />
+                <img src="/brand/mark.svg" alt="Vortex" className="h-7 w-7" />
                 <span className="font-semibold text-foreground text-lg">
                   Vortex
                 </span>
@@ -162,7 +162,11 @@ function PublicLayout() {
         {/* Footer */}
         <AppFooter
           appLogo={
-            <img src="/logo.png" alt="Vortex" className="size-4 opacity-60" />
+            <img
+              src="/brand/mark.svg"
+              alt="Vortex"
+              className="size-4 opacity-60"
+            />
           }
           appSymbol={app.icon}
           docsUrl={app.links.docs}
