@@ -17,6 +17,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { VariablePicker } from "@/components/workflow/VariablePicker";
 import { getIntegrationActions } from "@/lib/integrations/actions";
+import { ANTHROPIC_MODELS, OPENAI_MODELS } from "@/lib/integrations/aiModels";
 import { integrationDefinitionOptions } from "@/lib/options/integrations.options";
 import { cn } from "@/lib/utils";
 
@@ -713,20 +714,8 @@ const ActionInputs = ({
   // AI integrations (OpenAI, Anthropic)
   if (integrationId === "openai" || integrationId === "anthropic") {
     if (operation === "ask_chatgpt" || operation === "ask_claude") {
-      const openaiModels = [
-        { value: "gpt-4o", label: "GPT-4o (Latest)" },
-        { value: "gpt-4o-mini", label: "GPT-4o Mini (Fast)" },
-        { value: "gpt-4-turbo", label: "GPT-4 Turbo" },
-        { value: "gpt-4", label: "GPT-4" },
-        { value: "gpt-3.5-turbo", label: "GPT-3.5 Turbo" },
-      ];
-      const anthropicModels = [
-        { value: "claude-sonnet-5-5", label: "Claude Sonnet 5.5 (Latest)" },
-        { value: "claude-opus-5-5", label: "Claude Opus 5.5 (Most capable)" },
-        { value: "claude-haiku-5-5", label: "Claude Haiku 5.5 (Fast)" },
-      ];
       const models =
-        integrationId === "openai" ? openaiModels : anthropicModels;
+        integrationId === "openai" ? OPENAI_MODELS : ANTHROPIC_MODELS;
 
       return (
         <div className="space-y-4">

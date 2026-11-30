@@ -497,7 +497,7 @@ describe("round trip: ReactFlow -> DSL -> ReactFlow", () => {
           name: "Generate Text",
           position: { x: 200, y: 200 },
           prompt: {
-            model: "gpt-4",
+            model: "gpt-5.6-sol",
             template: "Summarize: {{input}}",
             outputVariable: "result",
           },
@@ -513,7 +513,7 @@ describe("round trip: ReactFlow -> DSL -> ReactFlow", () => {
     expect(promptNode).toBeDefined();
     expect(promptNode!.type).toBe("promptNode");
     expect(promptNode!.data.label).toBe("Generate Text");
-    expect(promptNode!.data.model).toBe("gpt-4");
+    expect(promptNode!.data.model).toBe("gpt-5.6-sol");
     expect(promptNode!.data.template).toBe("Summarize: {{input}}");
 
     // Round trip back
