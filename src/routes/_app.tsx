@@ -1,6 +1,15 @@
 import { accountUrl, useIdentitySync } from "@omnidotdev/providers/react";
 import { LogoLockup } from "@omnidotdev/thornberry/logo-lockup";
 import {
+  SheetBackdrop,
+  SheetCloseTrigger,
+  SheetContent,
+  SheetPortal,
+  SheetPositioner,
+  SheetRoot,
+  SheetTrigger,
+} from "@omnidotdev/thornberry/sheet";
+import {
   Link,
   Outlet,
   createFileRoute,
@@ -20,19 +29,11 @@ import {
   Tag,
   Users,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { RiDiscordLine as DiscordIcon } from "react-icons/ri";
 
 import WorkspaceSwitcher from "@/components/layout/WorkspaceSwitcher";
 import { Button } from "@/components/ui/button";
-import {
-  SheetBackdrop,
-  SheetCloseTrigger,
-  SheetContent,
-  SheetContext,
-  SheetPositioner,
-  SheetRoot,
-  SheetTrigger,
-} from "@/components/ui/sheet";
 import { followSignOut, followSwitch } from "@/lib/auth/followIdentity";
 import signOut from "@/lib/auth/signOut";
 import app from "@/lib/config/app.config";
@@ -197,6 +198,16 @@ function MobileHeader() {
   const { session } = Route.useRouteContext();
   const params = useParams({ strict: false });
   const workspaceSlug = (params as { workspaceSlug?: string }).workspaceSlug;
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Close the drawer when the window widens to the desktop sidebar, so its
+  // page scroll lock never outlives the drawer it belongs to
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const onChange = () => desktop.matches && setMenuOpen(false);
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, []);
 
   return (
     <header className="flex h-14 shrink-0 items-center justify-between border-b px-4 lg:hidden">
@@ -211,232 +222,232 @@ function MobileHeader() {
         </span>
       </Link>
 
-      <SheetRoot>
+      {/* The shared sheet portals out of the header, locks the page behind
+          it, and scrolls its own content when the nav overflows the screen */}
+      <SheetRoot open={menuOpen} onOpenChange={({ open }) => setMenuOpen(open)}>
         <SheetTrigger asChild>
           <Button variant="ghost" size="icon" aria-label="Open menu">
             <Menu className="h-5 w-5" />
           </Button>
         </SheetTrigger>
-        <SheetBackdrop />
-        <SheetPositioner side="right">
-          <SheetContent side="right" className="w-64 p-0">
-            <SheetContext>
-              {({ setOpen }) => (
-                <div className="flex h-full flex-col">
-                  {/* Header */}
-                  <div className="flex shrink-0 items-center justify-between border-b px-4 py-4">
-                    <Link
-                      to="/workspaces"
-                      className="flex min-w-0 items-center gap-2 hover:opacity-80"
-                      onClick={() => setOpen(false)}
-                    >
-                      <LogoLockup name="Vortex" />
-                      <span className="shrink-0 rounded bg-primary/10 px-1.5 py-0.5 font-medium text-primary text-xs dark:text-primary-300">
-                        Early Access
-                      </span>
-                    </Link>
-                    <SheetCloseTrigger className="shrink-0" />
-                  </div>
-
-                  {/* Navigation */}
-                  <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto p-4">
-                    <Link
-                      to="/workspaces"
-                      className="block rounded-md px-3 py-2 text-sm hover:bg-accent"
-                      activeProps={{ className: "bg-accent" }}
-                      onClick={() => setOpen(false)}
-                    >
-                      Workspaces
-                    </Link>
-
-                    {/* Workspace-specific navigation */}
-                    {workspaceSlug && (
-                      <>
-                        <div className="pt-4 pb-2">
-                          <WorkspaceSwitcher
-                            onNavigate={() => setOpen(false)}
-                          />
-                        </div>
-                        <Link
-                          to="/@{$workspaceSlug}"
-                          params={{ workspaceSlug }}
-                          className="block rounded-md px-3 py-2 text-sm hover:bg-accent"
-                          activeOptions={{ exact: true }}
-                          activeProps={{ className: "bg-accent" }}
-                          onClick={() => setOpen(false)}
-                        >
-                          Dashboard
-                        </Link>
-                        <Link
-                          to="/@{$workspaceSlug}/workflows"
-                          params={{ workspaceSlug }}
-                          className="block rounded-md px-3 py-2 text-sm hover:bg-accent"
-                          activeProps={{ className: "bg-accent" }}
-                          onClick={() => setOpen(false)}
-                        >
-                          Workflows
-                        </Link>
-                        <Link
-                          to="/@{$workspaceSlug}/integrations"
-                          params={{ workspaceSlug }}
-                          className="block rounded-md px-3 py-2 text-sm hover:bg-accent"
-                          activeProps={{ className: "bg-accent" }}
-                          onClick={() => setOpen(false)}
-                        >
-                          Integrations
-                        </Link>
-                        <Link
-                          to="/@{$workspaceSlug}/events"
-                          params={{ workspaceSlug }}
-                          className="block rounded-md px-3 py-2 text-sm hover:bg-accent"
-                          activeProps={{ className: "bg-accent" }}
-                          onClick={() => setOpen(false)}
-                        >
-                          Events
-                        </Link>
-                        <Link
-                          to="/@{$workspaceSlug}/plugins"
-                          params={{ workspaceSlug }}
-                          className="block rounded-md px-3 py-2 text-sm hover:bg-accent"
-                          activeProps={{ className: "bg-accent" }}
-                          onClick={() => setOpen(false)}
-                        >
-                          Plugins
-                        </Link>
-                        <Link
-                          to="/@{$workspaceSlug}/dlq"
-                          params={{ workspaceSlug }}
-                          className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent"
-                          activeProps={{ className: "bg-accent" }}
-                          onClick={() => setOpen(false)}
-                        >
-                          <AlertTriangle className="h-4 w-4" />
-                          Dead Letter Queue
-                        </Link>
-                        <Link
-                          to="/@{$workspaceSlug}/monitoring"
-                          params={{ workspaceSlug }}
-                          className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent"
-                          activeProps={{ className: "bg-accent" }}
-                          onClick={() => setOpen(false)}
-                        >
-                          <Activity className="h-4 w-4" />
-                          Monitoring
-                        </Link>
-                        <Link
-                          to="/@{$workspaceSlug}/~/members"
-                          params={{ workspaceSlug }}
-                          className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent"
-                          activeProps={{ className: "bg-accent" }}
-                          onClick={() => setOpen(false)}
-                        >
-                          <Users className="h-4 w-4" />
-                          Members
-                        </Link>
-                        <Link
-                          to="/@{$workspaceSlug}/~/settings"
-                          params={{ workspaceSlug }}
-                          className="block rounded-md px-3 py-2 text-sm hover:bg-accent"
-                          activeProps={{ className: "bg-accent" }}
-                          onClick={() => setOpen(false)}
-                        >
-                          Settings
-                        </Link>
-                      </>
-                    )}
-                  </nav>
-
-                  {/* Omni Links */}
-                  <div className="shrink-0 space-y-1 border-t p-4">
-                    <Link
-                      to="/pricing"
-                      className="flex items-center gap-2 rounded-md px-3 py-2 text-muted-foreground text-sm hover:bg-accent hover:text-foreground"
-                      onClick={() => setOpen(false)}
-                    >
-                      <Tag className="h-4 w-4" />
-                      Pricing
-                    </Link>
-                    <a
-                      href={app.links.docs}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 rounded-md px-3 py-2 text-muted-foreground text-sm hover:bg-accent hover:text-foreground"
-                    >
-                      <BookOpen className="h-4 w-4" />
-                      Docs
-                    </a>
-                    <a
-                      href={app.links.feedback}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 rounded-md px-3 py-2 text-muted-foreground text-sm hover:bg-accent hover:text-foreground"
-                    >
-                      <MessageSquare className="h-4 w-4" />
-                      Provide Feedback
-                    </a>
-                    <a
-                      href={app.organization.discord}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 rounded-md px-3 py-2 text-muted-foreground text-sm hover:bg-accent hover:text-foreground"
-                    >
-                      <DiscordIcon className="h-4 w-4" />
-                      Join Omni Discord
-                    </a>
-                  </div>
-
-                  {/* User */}
-                  <div className="shrink-0 border-t p-4">
-                    <div className="flex items-center gap-3">
-                      {session?.user?.image ? (
-                        <img
-                          src={session.user.image}
-                          alt={session.user.name || "User"}
-                          className="h-8 w-8 rounded-full"
-                        />
-                      ) : (
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 font-medium text-sm">
-                          {session?.user?.name?.charAt(0) || "U"}
-                        </div>
-                      )}
-                      <div className="flex-1 truncate">
-                        <p className="truncate font-medium text-sm">
-                          {session?.user?.name || "User"}
-                        </p>
-                        <p className="truncate text-muted-foreground text-xs">
-                          {session?.user?.email}
-                        </p>
-                      </div>
-                    </div>
-                    {ACCOUNT_URL && (
-                      <a
-                        href={accountUrl(ACCOUNT_URL, {
-                          loginHint: session?.user?.identityProviderId,
-                        })}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-3 flex w-full items-center gap-2 rounded-md px-3 py-2 text-muted-foreground text-sm hover:bg-accent hover:text-foreground"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        Manage account
-                      </a>
-                    )}
-
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="mt-3 w-full justify-start text-muted-foreground"
-                      onClick={signOut}
-                    >
-                      <LogOut className="mr-2 h-4 w-4" />
-                      Sign out
-                    </Button>
-                  </div>
+        <SheetPortal>
+          <SheetBackdrop className="lg:hidden" />
+          <SheetPositioner>
+            <SheetContent side="right" className="w-64 shadow-lg lg:hidden">
+              <div className="flex h-full flex-col">
+                {/* Header */}
+                <div className="flex shrink-0 items-center justify-between border-b px-4 py-4">
+                  <Link
+                    to="/workspaces"
+                    className="flex min-w-0 items-center gap-2 hover:opacity-80"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    <LogoLockup name="Vortex" />
+                    <span className="shrink-0 rounded bg-primary/10 px-1.5 py-0.5 font-medium text-primary text-xs dark:text-primary-300">
+                      Early Access
+                    </span>
+                  </Link>
+                  <SheetCloseTrigger className="shrink-0" />
                 </div>
-              )}
-            </SheetContext>
-          </SheetContent>
-        </SheetPositioner>
+
+                {/* Navigation */}
+                <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto p-4">
+                  <Link
+                    to="/workspaces"
+                    className="block rounded-md px-3 py-2 text-sm hover:bg-accent"
+                    activeProps={{ className: "bg-accent" }}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    Workspaces
+                  </Link>
+
+                  {/* Workspace-specific navigation */}
+                  {workspaceSlug && (
+                    <>
+                      <div className="pt-4 pb-2">
+                        <WorkspaceSwitcher
+                          onNavigate={() => setMenuOpen(false)}
+                        />
+                      </div>
+                      <Link
+                        to="/@{$workspaceSlug}"
+                        params={{ workspaceSlug }}
+                        className="block rounded-md px-3 py-2 text-sm hover:bg-accent"
+                        activeOptions={{ exact: true }}
+                        activeProps={{ className: "bg-accent" }}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        Dashboard
+                      </Link>
+                      <Link
+                        to="/@{$workspaceSlug}/workflows"
+                        params={{ workspaceSlug }}
+                        className="block rounded-md px-3 py-2 text-sm hover:bg-accent"
+                        activeProps={{ className: "bg-accent" }}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        Workflows
+                      </Link>
+                      <Link
+                        to="/@{$workspaceSlug}/integrations"
+                        params={{ workspaceSlug }}
+                        className="block rounded-md px-3 py-2 text-sm hover:bg-accent"
+                        activeProps={{ className: "bg-accent" }}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        Integrations
+                      </Link>
+                      <Link
+                        to="/@{$workspaceSlug}/events"
+                        params={{ workspaceSlug }}
+                        className="block rounded-md px-3 py-2 text-sm hover:bg-accent"
+                        activeProps={{ className: "bg-accent" }}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        Events
+                      </Link>
+                      <Link
+                        to="/@{$workspaceSlug}/plugins"
+                        params={{ workspaceSlug }}
+                        className="block rounded-md px-3 py-2 text-sm hover:bg-accent"
+                        activeProps={{ className: "bg-accent" }}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        Plugins
+                      </Link>
+                      <Link
+                        to="/@{$workspaceSlug}/dlq"
+                        params={{ workspaceSlug }}
+                        className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent"
+                        activeProps={{ className: "bg-accent" }}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        <AlertTriangle className="h-4 w-4" />
+                        Dead Letter Queue
+                      </Link>
+                      <Link
+                        to="/@{$workspaceSlug}/monitoring"
+                        params={{ workspaceSlug }}
+                        className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent"
+                        activeProps={{ className: "bg-accent" }}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        <Activity className="h-4 w-4" />
+                        Monitoring
+                      </Link>
+                      <Link
+                        to="/@{$workspaceSlug}/~/members"
+                        params={{ workspaceSlug }}
+                        className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent"
+                        activeProps={{ className: "bg-accent" }}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        <Users className="h-4 w-4" />
+                        Members
+                      </Link>
+                      <Link
+                        to="/@{$workspaceSlug}/~/settings"
+                        params={{ workspaceSlug }}
+                        className="block rounded-md px-3 py-2 text-sm hover:bg-accent"
+                        activeProps={{ className: "bg-accent" }}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        Settings
+                      </Link>
+                    </>
+                  )}
+                </nav>
+
+                {/* Omni Links */}
+                <div className="shrink-0 space-y-1 border-t p-4">
+                  <Link
+                    to="/pricing"
+                    className="flex items-center gap-2 rounded-md px-3 py-2 text-muted-foreground text-sm hover:bg-accent hover:text-foreground"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    <Tag className="h-4 w-4" />
+                    Pricing
+                  </Link>
+                  <a
+                    href={app.links.docs}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 rounded-md px-3 py-2 text-muted-foreground text-sm hover:bg-accent hover:text-foreground"
+                  >
+                    <BookOpen className="h-4 w-4" />
+                    Docs
+                  </a>
+                  <a
+                    href={app.links.feedback}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 rounded-md px-3 py-2 text-muted-foreground text-sm hover:bg-accent hover:text-foreground"
+                  >
+                    <MessageSquare className="h-4 w-4" />
+                    Provide Feedback
+                  </a>
+                  <a
+                    href={app.organization.discord}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 rounded-md px-3 py-2 text-muted-foreground text-sm hover:bg-accent hover:text-foreground"
+                  >
+                    <DiscordIcon className="h-4 w-4" />
+                    Join Omni Discord
+                  </a>
+                </div>
+
+                {/* User */}
+                <div className="shrink-0 border-t p-4">
+                  <div className="flex items-center gap-3">
+                    {session?.user?.image ? (
+                      <img
+                        src={session.user.image}
+                        alt={session.user.name || "User"}
+                        className="h-8 w-8 rounded-full"
+                      />
+                    ) : (
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 font-medium text-sm">
+                        {session?.user?.name?.charAt(0) || "U"}
+                      </div>
+                    )}
+                    <div className="flex-1 truncate">
+                      <p className="truncate font-medium text-sm">
+                        {session?.user?.name || "User"}
+                      </p>
+                      <p className="truncate text-muted-foreground text-xs">
+                        {session?.user?.email}
+                      </p>
+                    </div>
+                  </div>
+                  {ACCOUNT_URL && (
+                    <a
+                      href={accountUrl(ACCOUNT_URL, {
+                        loginHint: session?.user?.identityProviderId,
+                      })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 flex w-full items-center gap-2 rounded-md px-3 py-2 text-muted-foreground text-sm hover:bg-accent hover:text-foreground"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      Manage account
+                    </a>
+                  )}
+
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="mt-3 w-full justify-start text-muted-foreground"
+                    onClick={signOut}
+                  >
+                    <LogOut className="mr-2 h-4 w-4" />
+                    Sign out
+                  </Button>
+                </div>
+              </div>
+            </SheetContent>
+          </SheetPositioner>
+        </SheetPortal>
       </SheetRoot>
     </header>
   );
@@ -451,8 +462,8 @@ function AppSidebar() {
   const workspaceSlug = (params as { workspaceSlug?: string }).workspaceSlug;
 
   return (
-    <aside className="hidden w-64 border-r bg-background lg:block">
-      <div className="flex h-full flex-col">
+    <aside className="hidden w-64 overflow-y-auto overscroll-contain border-r bg-background lg:block">
+      <div className="flex min-h-full flex-col">
         {/* Header */}
         <div className="flex h-16 items-center border-b px-4">
           <Link
