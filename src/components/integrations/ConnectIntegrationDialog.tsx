@@ -26,6 +26,7 @@ import { JsonEditor } from "@/components/ui/json-editor";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useCreateIntegrationMutation } from "@/generated/graphql";
+import { iconSrc } from "@/lib/integrations/iconSrc";
 import { getOAuthAuthorizationUrl } from "@/lib/integrations/oauthConnect";
 import { integrationsOptions } from "@/lib/options/integrations.options";
 
@@ -227,7 +228,7 @@ export function ConnectIntegrationDialog({
             <DialogTitle className="flex items-center gap-2">
               {definition.iconUrl && (
                 <img
-                  src={definition.iconUrl}
+                  src={iconSrc(definition.iconUrl)}
                   alt=""
                   className="h-6 w-6"
                   onError={(e) => {
@@ -267,7 +268,7 @@ export function ConnectIntegrationDialog({
                         <div className="flex items-center gap-3">
                           {definition.iconUrl ? (
                             <img
-                              src={definition.iconUrl}
+                              src={iconSrc(definition.iconUrl)}
                               alt=""
                               className="h-8 w-8 rounded bg-white p-1 dark:bg-slate-700"
                             />

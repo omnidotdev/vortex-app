@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { getIntegrationActions } from "@/lib/integrations/actions";
+import { iconSrc } from "@/lib/integrations/iconSrc";
 
 import type { IntegrationAction } from "@/lib/integrations/actions";
 
@@ -80,7 +81,7 @@ function IntegrationPreviewModal({
             <div className="flex items-start gap-3">
               {integration.iconUrl ? (
                 <img
-                  src={integration.iconUrl}
+                  src={iconSrc(integration.iconUrl)}
                   alt=""
                   className="h-10 w-10 shrink-0 rounded-lg bg-white p-1 dark:bg-slate-700"
                   onError={(e) => {

@@ -11,6 +11,7 @@ import {
   getFallbackLimits,
   limitsFromTierResponse,
 } from "@/lib/constants/tiers";
+import { iconSrc } from "@/lib/integrations/iconSrc";
 import {
   integrationDefinitionsOptions,
   integrationsOptions,
@@ -214,7 +215,7 @@ function WorkspaceDashboard() {
                     >
                       {definition?.iconUrl ? (
                         <img
-                          src={definition.iconUrl}
+                          src={iconSrc(definition.iconUrl)}
                           alt={definition.name}
                           className="h-5 w-5 object-contain"
                         />
