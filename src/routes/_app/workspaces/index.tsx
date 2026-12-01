@@ -1,5 +1,10 @@
 import { workspacesUrl } from "@omnidotdev/providers/react";
 import { Button, buttonVariants } from "@omnidotdev/thornberry/button";
+import {
+  WorkspaceAvatar,
+  WorkspaceLabel,
+  toWorkspaceOption,
+} from "@omnidotdev/thornberry/workspace-switcher";
 import { Link, createFileRoute, useRouter } from "@tanstack/react-router";
 import {
   ExternalLinkIcon,
@@ -140,24 +145,11 @@ function WorkspacesPage() {
                   preload="intent"
                   className="relative flex h-32 flex-col items-center justify-center rounded-lg border p-4 hover:bg-accent"
                 >
-                  {org.logo ? (
-                    <img
-                      src={org.logo}
-                      alt={org.name ?? org.slug}
-                      className="size-12 rounded-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex size-12 items-center justify-center rounded-full bg-primary/10 font-semibold text-lg uppercase">
-                      {org.name?.charAt(0)}
-                    </div>
-                  )}
-
-                  <h3 className="mt-3 w-full truncate text-center font-semibold">
-                    {org.name}
-                  </h3>
-                  <p className="w-full truncate text-center text-muted-foreground text-xs">
-                    {org.type}
-                  </p>
+                  <WorkspaceAvatar workspace={org} size="lg" />
+                  <WorkspaceLabel
+                    workspace={toWorkspaceOption(org)}
+                    className="mt-3 w-full flex-none items-center text-center font-semibold"
+                  />
                 </Link>
               ))}
             </div>

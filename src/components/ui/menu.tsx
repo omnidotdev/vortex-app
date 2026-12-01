@@ -55,26 +55,6 @@ const MenuItem = ({
   </ArkMenu.Item>
 );
 
-const MenuItemGroup = ({
-  className,
-  ...rest
-}: ComponentProps<typeof ArkMenu.ItemGroup>) => (
-  <ArkMenu.ItemGroup className={cn("overflow-hidden", className)} {...rest} />
-);
-
-const MenuItemGroupLabel = ({
-  className,
-  ...rest
-}: ComponentProps<typeof ArkMenu.ItemGroupLabel>) => (
-  <ArkMenu.ItemGroupLabel
-    className={cn(
-      "flex w-full cursor-default items-center justify-between p-2 font-medium text-foreground text-sm",
-      className,
-    )}
-    {...rest}
-  />
-);
-
 const MenuItemText = ({
   className,
   ...rest
@@ -95,8 +75,6 @@ const MenuSeparator = ({
 export {
   MenuContent,
   MenuItem,
-  MenuItemGroup,
-  MenuItemGroupLabel,
   MenuItemText,
   MenuPositioner,
   MenuRoot,

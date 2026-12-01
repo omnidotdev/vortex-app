@@ -1,5 +1,8 @@
 import { workspacesUrl } from "@omnidotdev/providers/react";
-import { WorkspaceSwitcher as SharedWorkspaceSwitcher } from "@omnidotdev/thornberry/workspace-switcher";
+import {
+  WorkspaceSwitcher as SharedWorkspaceSwitcher,
+  toWorkspaceOption,
+} from "@omnidotdev/thornberry/workspace-switcher";
 import {
   useMatches,
   useNavigate,
@@ -12,18 +15,17 @@ import { LayoutGridIcon } from "lucide-react";
 import { ACCOUNT_URL } from "@/lib/config/env.config";
 import { workspaceSwitchTarget } from "@/lib/workspace/switchTarget";
 
-import type { WorkspaceOption } from "@omnidotdev/thornberry/workspace-switcher";
 import type { ClientSession } from "@/lib/auth/clientSession";
 import type { OrganizationClaim } from "@/lib/auth/getAuth";
 
-/** Map a workspace from the session claims onto a switcher entry */
-const toWorkspaceOption = (workspace: OrganizationClaim): WorkspaceOption => ({
-  id: workspace.id,
-  name: workspace.name || `@${workspace.slug}`,
-  slug: workspace.slug,
-  logo: workspace.logo,
-  badge: workspace.type === "personal" ? "Personal" : null,
-});
+/**
+ * Map a workspace from the session claims onto a switcher entry the standard
+ * way, falling back to its handle when it has no name
+ */
+const toSwitcherOption = (workspace: OrganizationClaim) =>
+  toWorkspaceOption(workspace, {
+    name: workspace.name || `@${workspace.slug}`,
+  });
 
 interface Props {
   /** Called after choosing a workspace or an entry (e.g. close a mobile sheet) */
@@ -77,7 +79,7 @@ const WorkspaceSwitcher = ({ onNavigate }: Props) => {
   return (
     <SharedWorkspaceSwitcher
       variant="sidebar"
-      workspaces={workspaces.map(toWorkspaceOption)}
+      workspaces={workspaces.map(toSwitcherOption)}
       currentWorkspaceId={current?.id}
       onSelect={selectWorkspace}
       actions={[
