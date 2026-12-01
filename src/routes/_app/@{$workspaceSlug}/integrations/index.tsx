@@ -17,6 +17,7 @@ import { z } from "zod";
 import { ConnectIntegrationDialog } from "@/components/integrations/ConnectIntegrationDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { iconSrc } from "@/lib/integrations/iconSrc";
 import {
   integrationDefinitionsOptions,
   integrationsOptions,
@@ -176,7 +177,7 @@ function IntegrationsPage() {
                   <div className="flex items-start gap-3">
                     {definition.iconUrl ? (
                       <img
-                        src={definition.iconUrl}
+                        src={iconSrc(definition.iconUrl)}
                         alt={definition.name}
                         className="h-10 w-10 rounded-lg bg-white p-1.5 dark:bg-slate-700"
                       />
@@ -270,7 +271,7 @@ function IntegrationsPage() {
                   <div className="flex items-center gap-3">
                     {definition?.iconUrl ? (
                       <img
-                        src={definition.iconUrl}
+                        src={iconSrc(definition.iconUrl)}
                         alt={definition.name}
                         className="h-10 w-10 rounded-lg bg-white p-1.5 dark:bg-slate-700"
                       />
@@ -343,7 +344,7 @@ function IntegrationsPage() {
                       >
                         {def.iconUrl ? (
                           <img
-                            src={def.iconUrl}
+                            src={iconSrc(def.iconUrl)}
                             alt={def.name}
                             className="h-8 w-8 rounded bg-white p-1 dark:bg-slate-700"
                           />

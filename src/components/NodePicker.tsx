@@ -39,6 +39,7 @@ import IntegrationPreviewModal from "@/components/integrations/IntegrationPrevie
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { iconSrc } from "@/lib/integrations/iconSrc";
 import {
   integrationDefinitionsOptions,
   integrationsOptions,
@@ -1526,7 +1527,7 @@ export function NodePicker({
                         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-white dark:bg-slate-700">
                           {def.iconUrl ? (
                             <img
-                              src={def.iconUrl}
+                              src={iconSrc(def.iconUrl)}
                               alt={def.name}
                               className="h-5 w-5 rounded"
                             />

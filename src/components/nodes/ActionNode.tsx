@@ -4,6 +4,7 @@ import { Handle, Position } from "reactflow";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { iconSrc } from "@/lib/integrations/iconSrc";
 import { cn } from "@/lib/utils";
 import {
   NODE_MIN_HEIGHT,
@@ -89,7 +90,7 @@ export const ActionNode = memo(
             {data.iconUrl ? (
               <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm dark:bg-slate-800">
                 <img
-                  src={data.iconUrl}
+                  src={iconSrc(data.iconUrl)}
                   alt={data.label}
                   className="h-6 w-6 object-contain"
                   onError={(e) => {

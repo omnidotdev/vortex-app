@@ -36,6 +36,7 @@ import {
   useUpdateIntegrationMutation,
 } from "@/generated/graphql";
 import useForm from "@/lib/hooks/useForm";
+import { iconSrc } from "@/lib/integrations/iconSrc";
 import {
   integrationDefinitionsOptions,
   integrationOptions,
@@ -226,7 +227,7 @@ function IntegrationDetailPage() {
         <div className="flex items-center gap-3">
           {definition?.iconUrl ? (
             <img
-              src={definition.iconUrl}
+              src={iconSrc(definition.iconUrl)}
               alt={definition.name}
               className="h-12 w-12 rounded-lg bg-white p-2 dark:bg-slate-700"
             />
