@@ -256,7 +256,9 @@ function ApiKeysSection({
   isDestructiveAllowed: boolean;
 }) {
   const [keys, setKeys] = useState<ListedApiKey[] | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  // Loading from the first render, so the empty state never shows before the
+  // keys have been fetched
+  const [isLoading, setIsLoading] = useState(true);
   const [isCreating, setIsCreating] = useState(false);
   const [revokingId, setRevokingId] = useState<string | null>(null);
   const [newKeyName, setNewKeyName] = useState("");
