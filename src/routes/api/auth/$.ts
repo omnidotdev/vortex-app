@@ -1,14 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { GATEKEEPER_API_KEY_ROUTES } from "@/lib/auth/apiKeys";
 import auth from "@/lib/auth/auth";
 import { proxyToGatekeeper } from "@/lib/auth/gatekeeperProxy";
-
-/** Paths proxied to Gatekeeper instead of handled by Better Auth */
-const GATEKEEPER_PROXY_PATHS = [
-  "/api/auth/api-key/create",
-  "/api/auth/api-key/list",
-  "/api/auth/api-key/delete",
-];
 
 /**
  * Route requests to Gatekeeper proxy or Better Auth.
@@ -16,8 +10,9 @@ const GATEKEEPER_PROXY_PATHS = [
 const handleAuth = (request: Request): Promise<Response> | Response => {
   const { pathname } = new URL(request.url);
 
-  if (GATEKEEPER_PROXY_PATHS.includes(pathname)) {
-    return proxyToGatekeeper(request, pathname);
+  const gatekeeperPath = GATEKEEPER_API_KEY_ROUTES[pathname];
+  if (gatekeeperPath) {
+    return proxyToGatekeeper(request, gatekeeperPath);
   }
 
   return auth.handler(request);

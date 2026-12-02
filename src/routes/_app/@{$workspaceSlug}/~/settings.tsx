@@ -35,6 +35,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { isOrganizationKey, parseListedApiKeys } from "@/lib/auth/apiKeys";
 import { canPerformDestructiveAction, deriveRole } from "@/lib/auth/roles";
 import { hasBilling } from "@/lib/config/env.config";
 import {
@@ -45,21 +46,9 @@ import {
 import { tierOptions } from "@/lib/options/stats.options";
 import { getSubscription } from "@/server/functions/subscriptions";
 
+import type { ListedApiKey } from "@/lib/auth/apiKeys";
 import type { OrganizationClaim } from "@/lib/auth/getAuth";
 import type { Subscription } from "@/lib/providers/billing";
-
-/** Shape returned by the Gatekeeper API key list endpoint */
-interface ListedApiKey {
-  id: string;
-  name: string;
-  start: string;
-  prefix: string;
-  createdAt: string;
-  updatedAt: string;
-  expiresAt: string | null;
-  lastRequest: string | null;
-  metadata: Record<string, unknown> | null;
-}
 
 export const Route = createFileRoute("/_app/@{$workspaceSlug}/~/settings")({
   loader: async ({ context: { queryClient, organizationId } }) => {
@@ -276,18 +265,12 @@ function ApiKeysSection({
         setKeys([]);
         return;
       }
-      const data: ListedApiKey[] = await res.json();
-      // Filter to keys belonging to this organization via metadata
-      const orgKeys = data.filter((k) => {
-        if (!k.metadata) return false;
-        try {
-          const meta = k.metadata as { organizationId?: string };
-          return meta.organizationId === organizationId;
-        } catch {
-          return false;
-        }
-      });
-      setKeys(orgKeys);
+      // Keys are user-owned; keep the ones created for this workspace
+      setKeys(
+        parseListedApiKeys(await res.json()).filter((k) =>
+          isOrganizationKey(k, organizationId),
+        ),
+      );
     } catch {
       // API key management may not be available (e.g. Gatekeeper plugin not enabled)
       setKeys([]);
