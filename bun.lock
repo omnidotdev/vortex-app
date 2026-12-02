@@ -57,6 +57,7 @@
         "@biomejs/biome": "2.4.15",
         "@changesets/changelog-github": "^1.0.1",
         "@changesets/cli": "^3.0.3",
+        "@escape.tech/graphql-armor-cost-limit": "^2.4.4",
         "@graphql-codegen/add": "^7.1.0",
         "@graphql-codegen/cli": "^7.4.1",
         "@graphql-codegen/import-types-preset": "^4.0.1",
@@ -331,6 +332,10 @@
     "@esbuild/win32-ia32": ["@esbuild/win32-ia32@0.28.2", "", { "os": "win32", "cpu": "ia32" }, "sha512-YmJbfTlvU7Sdn9BB+4PRES4oB6pxgS37MAONj+hBr/cpXS1aBPKXxNnDbu+QCWPj0o9dgyxeq79g6c5P8KeuYA=="],
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
+
+    "@escape.tech/graphql-armor-cost-limit": ["@escape.tech/graphql-armor-cost-limit@2.4.4", "", { "dependencies": { "graphql": "^16.10.0" }, "optionalDependencies": { "@envelop/core": "^5.2.3", "@escape.tech/graphql-armor-types": "0.7.1" } }, "sha512-xbgCyUWH9+FyIDROYOqDkWkD6tpBpm8/xsxvkKqeopQACTHHI/tlrGyDubxbx+AZschOtUwuMA0Eh2ofUsbnAA=="],
+
+    "@escape.tech/graphql-armor-types": ["@escape.tech/graphql-armor-types@0.7.1", "", { "dependencies": { "graphql": "^16.10.0" } }, "sha512-6UPUYJIEKxu8AR4uIS9zRXjsSm5cxjaxqBgu10gJp9AHJNVoiCFcTvEE2hjx4NhK6WVBHMuzspUSTfUaKgKeaA=="],
 
     "@exodus/bytes": ["@exodus/bytes@1.15.1", "", { "peerDependencies": { "@noble/hashes": "^1.8.0 || ^2.0.0" }, "optionalPeers": ["@noble/hashes"] }, "sha512-S6mL0yNB/Abt9Ei4tq8gDhcczc4S3+vQ4ra7vxnAf+YHC02srtqxKKZghx2Dq6p0e66THKwR6r8N6P95wEty7Q=="],
 
