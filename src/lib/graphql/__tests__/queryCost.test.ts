@@ -2,34 +2,33 @@ import { describe, expect, it } from "bun:test";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-import { costLimitRule } from "@escape.tech/graphql-armor-cost-limit";
-import { Kind, parse } from "graphql";
+import { computeQueryCost } from "@omnidotdev/providers/graphql-cost";
+import { Kind, parse, visit } from "graphql";
 
 import type {
+  DocumentNode,
   FragmentDefinitionNode,
   OperationDefinitionNode,
-  ValidationContext,
 } from "graphql";
 
 /**
  * GraphQL query cost budget
- * vortex-api rejects any operation whose graphql-armor cost exceeds its limit
- * (GRAPHQL_MAX_COMPLEXITY_COST, 5000 in production) before running it, so an
- * over-budget document fails every time it is sent. This prices every
- * operation the app ships with the API's cost settings, so a selection that
- * grows past the budget fails here instead of breaking a page in production
+ * vortex-api refuses any operation whose cost exceeds its limit before running
+ * it, and any `first`/`last` over 100. Lists are priced at the rows they read:
+ * `first`/`last` when written inline, else a full page of 100 (the most a
+ * variable may ask for, and what a list given neither returns). This prices
+ * every operation the app ships that way, so a selection that grows past the
+ * budget fails here instead of breaking a page in production
  */
 
-/** Production limit, set on vortex-api's deployment in infra */
-const MAX_COST = 5000;
+/**
+ * vortex-api's cost limit (DEFAULT_MAX_COST in
+ * src/lib/graphql/plugins/armor.plugin.ts)
+ */
+const MAX_COST = 120_000;
 
-/** vortex-api's cost settings (src/lib/graphql/plugins/armor.plugin.ts) */
-const API_COST_OPTIONS = {
-  objectCost: 2,
-  scalarCost: 1,
-  depthCostFactor: 1.5,
-  flattenFragments: true,
-};
+/** Largest `first`/`last` vortex-api accepts */
+const MAX_PAGE_SIZE = 100;
 
 const graphqlDir = join(import.meta.dir, "..");
 
@@ -54,26 +53,49 @@ const operations = definitions.filter(
   (d): d is OperationDefinitionNode => d.kind === Kind.OPERATION_DEFINITION,
 );
 
-/** Cost graphql-armor assigns an operation under vortex-api's settings */
-const costOf = (operation: OperationDefinitionNode) => {
-  let cost = Number.NaN;
-  // the rule only reads fragments from its context
-  const context = {
-    getFragment: (name: string) => fragments.get(name),
-  } as unknown as ValidationContext;
-  const visitor = costLimitRule({
-    ...API_COST_OPTIONS,
-    maxCost: Number.POSITIVE_INFINITY,
-    onAccept: [
-      (_ctx, { n }) => {
-        cost = n;
+/** An operation with the fragments it spreads, as one document */
+const documentFor = (operation: OperationDefinitionNode): DocumentNode => {
+  const used = new Map<string, FragmentDefinitionNode>();
+  const collect = (node: OperationDefinitionNode | FragmentDefinitionNode) =>
+    visit(node, {
+      FragmentSpread(spread) {
+        const fragment = fragments.get(spread.name.value);
+
+        if (fragment && !used.has(fragment.name.value)) {
+          used.set(fragment.name.value, fragment);
+          collect(fragment);
+        }
       },
-    ],
-  })(context) as unknown as {
-    OperationDefinition: { enter: (node: OperationDefinitionNode) => void };
-  };
-  visitor.OperationDefinition.enter(operation);
-  return cost;
+    });
+
+  collect(operation);
+
+  return { kind: Kind.DOCUMENT, definitions: [operation, ...used.values()] };
+};
+
+/** Cost vortex-api assigns an operation sent with full pages */
+const costOf = (operation: OperationDefinitionNode) =>
+  computeQueryCost(documentFor(operation)) ?? Number.NaN;
+
+/** `first`/`last` values written inline or as variable defaults */
+const pageSizesIn = (operation: OperationDefinitionNode) => {
+  const sizes: number[] = [];
+
+  visit(documentFor(operation), {
+    Argument(node) {
+      if (
+        (node.name.value === "first" || node.name.value === "last") &&
+        node.value.kind === Kind.INT
+      )
+        sizes.push(Number(node.value.value));
+    },
+    VariableDefinition(node) {
+      if (node.defaultValue?.kind === Kind.INT)
+        sizes.push(Number(node.defaultValue.value));
+    },
+  });
+
+  return sizes;
 };
 
 describe("GraphQL query cost", () => {
@@ -84,6 +106,11 @@ describe("GraphQL query cost", () => {
   for (const operation of operations) {
     it(`${operation.name?.value} fits vortex-api's cost limit`, () => {
       expect(costOf(operation)).toBeLessThanOrEqual(MAX_COST);
+    });
+
+    it(`${operation.name?.value} pages at most ${MAX_PAGE_SIZE} rows`, () => {
+      for (const size of pageSizesIn(operation))
+        expect(size).toBeLessThanOrEqual(MAX_PAGE_SIZE);
     });
   }
 });
