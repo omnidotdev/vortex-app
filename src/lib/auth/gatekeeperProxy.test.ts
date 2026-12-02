@@ -56,7 +56,7 @@ describe("proxyToGatekeeper", () => {
   describe("body handling", () => {
     test("GET requests do NOT include a body property in fetch init", async () => {
       const req = makeRequest("GET");
-      await proxyToGatekeeper(req, "/api/auth/api-key/list");
+      await proxyToGatekeeper(req, "/api-key/list");
 
       expect(fetchCalls).toHaveLength(1);
       const { init } = fetchCalls[0];
@@ -66,7 +66,7 @@ describe("proxyToGatekeeper", () => {
 
     test("DELETE requests do NOT include a body", async () => {
       const req = makeRequest("DELETE");
-      await proxyToGatekeeper(req, "/api/auth/api-key/delete");
+      await proxyToGatekeeper(req, "/api-key/delete");
 
       expect(fetchCalls).toHaveLength(1);
       const { init } = fetchCalls[0];
@@ -77,7 +77,7 @@ describe("proxyToGatekeeper", () => {
     test("POST requests include the body from the original request", async () => {
       const payload = { name: "my-key" };
       const req = makeRequest("POST", payload);
-      await proxyToGatekeeper(req, "/api/auth/api-key/create");
+      await proxyToGatekeeper(req, "/api-key/create");
 
       expect(fetchCalls).toHaveLength(1);
       const { init } = fetchCalls[0];
@@ -88,7 +88,7 @@ describe("proxyToGatekeeper", () => {
     test("PUT requests include the body", async () => {
       const payload = { name: "updated-key" };
       const req = makeRequest("PUT", payload);
-      await proxyToGatekeeper(req, "/api/auth/api-key/update");
+      await proxyToGatekeeper(req, "/api-key/update");
 
       expect(fetchCalls).toHaveLength(1);
       const { init } = fetchCalls[0];
@@ -99,7 +99,7 @@ describe("proxyToGatekeeper", () => {
     test("PATCH requests include the body", async () => {
       const payload = { enabled: false };
       const req = makeRequest("PATCH", payload);
-      await proxyToGatekeeper(req, "/api/auth/api-key/toggle");
+      await proxyToGatekeeper(req, "/api-key/toggle");
 
       expect(fetchCalls).toHaveLength(1);
       const { init } = fetchCalls[0];
@@ -111,7 +111,7 @@ describe("proxyToGatekeeper", () => {
   describe("auth headers", () => {
     test("forwards Bearer token in Authorization header", async () => {
       const req = makeRequest("GET");
-      await proxyToGatekeeper(req, "/api/auth/api-key/list");
+      await proxyToGatekeeper(req, "/api-key/list");
 
       expect(fetchCalls).toHaveLength(1);
       const headers = fetchCalls[0].init.headers as Record<string, string>;
@@ -120,7 +120,7 @@ describe("proxyToGatekeeper", () => {
 
     test("sets Origin to SERVER_AUTH_BASE_URL", async () => {
       const req = makeRequest("GET");
-      await proxyToGatekeeper(req, "/api/auth/api-key/list");
+      await proxyToGatekeeper(req, "/api-key/list");
 
       const headers = fetchCalls[0].init.headers as Record<string, string>;
       expect(headers.Origin).toBe("https://auth.test.local");
@@ -128,7 +128,7 @@ describe("proxyToGatekeeper", () => {
 
     test("sets Content-Type for POST requests", async () => {
       const req = makeRequest("POST", { name: "key" });
-      await proxyToGatekeeper(req, "/api/auth/api-key/create");
+      await proxyToGatekeeper(req, "/api-key/create");
 
       const headers = fetchCalls[0].init.headers as Record<string, string>;
       expect(headers["Content-Type"]).toBe("application/json");
@@ -136,7 +136,7 @@ describe("proxyToGatekeeper", () => {
 
     test("does not set Content-Type for GET requests", async () => {
       const req = makeRequest("GET");
-      await proxyToGatekeeper(req, "/api/auth/api-key/list");
+      await proxyToGatekeeper(req, "/api-key/list");
 
       const headers = fetchCalls[0].init.headers as Record<string, string>;
       expect(headers["Content-Type"]).toBeUndefined();
@@ -144,12 +144,23 @@ describe("proxyToGatekeeper", () => {
   });
 
   describe("URL forwarding", () => {
-    test("forwards full path to Gatekeeper", async () => {
+    // Regression: Gatekeeper serves Better Auth at its root, so forwarding the
+    // app's `/api/auth/api-key/*` path verbatim hit a 404 and every key call failed
+    test("forwards to the Gatekeeper route without the app's /api/auth prefix", async () => {
       const req = makeRequest("GET");
-      await proxyToGatekeeper(req, "/api/auth/api-key/list");
+      await proxyToGatekeeper(req, "/api-key/list");
+
+      expect(fetchCalls[0].url).toBe("https://auth.test.local/api-key/list");
+    });
+
+    test("keeps the request's query string", async () => {
+      const req = new Request(
+        "https://vortex.test/api/auth/api-key/list?limit=10",
+      );
+      await proxyToGatekeeper(req, "/api-key/list");
 
       expect(fetchCalls[0].url).toBe(
-        "https://auth.test.local/api/auth/api-key/list",
+        "https://auth.test.local/api-key/list?limit=10",
       );
     });
   });
@@ -161,7 +172,7 @@ describe("proxyToGatekeeper", () => {
       }) as unknown as typeof fetch;
 
       const req = makeRequest("GET");
-      const res = await proxyToGatekeeper(req, "/api/auth/api-key/list");
+      const res = await proxyToGatekeeper(req, "/api-key/list");
 
       expect(res.status).toBe(502);
       const body = await res.json();
@@ -182,7 +193,7 @@ describe("proxyToGatekeeper", () => {
       );
 
       const req = makeRequest("GET");
-      const res = await freshProxy(req, "/api/auth/api-key/list");
+      const res = await freshProxy(req, "/api-key/list");
 
       expect(res.status).toBe(401);
       const body = await res.json();
