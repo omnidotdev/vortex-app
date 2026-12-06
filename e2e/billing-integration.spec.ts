@@ -65,7 +65,7 @@ test.describe("billing / Aether integration", () => {
     await page.waitForTimeout(1_000);
 
     // Prices should be different (discounted) in yearly view
-    await expect(page.getByText("save 20%")).toBeVisible();
+    await expect(page.getByText("save 17%")).toBeVisible();
   });
 
   test("upgrade button should open workspace picker", async ({ page }) => {

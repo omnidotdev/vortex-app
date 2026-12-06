@@ -192,7 +192,7 @@ function SaaSPricing() {
       (p: Price) =>
         p.metadata?.tier === "pro" && p.recurring?.interval === "year",
     );
-    if (!monthlyPro?.unit_amount || !yearlyPro?.unit_amount) return 20;
+    if (!monthlyPro?.unit_amount || !yearlyPro?.unit_amount) return 17;
     const fullYearly = monthlyPro.unit_amount * 12;
     return Math.round(
       ((fullYearly - yearlyPro.unit_amount) / fullYearly) * 100,
