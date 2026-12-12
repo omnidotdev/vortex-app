@@ -44,7 +44,7 @@ const faqItems = [
   {
     question: "Is there a free trial?",
     answer:
-      "Yes, all paid plans include a 14-day free trial. No credit card required to start.",
+      "Yes, Pro and Team include a 14-day free trial. Starting it needs a card, and you're not charged until the trial ends. Cancel before then and you pay nothing. Vortex Free needs no card at all.",
   },
 ];
 
