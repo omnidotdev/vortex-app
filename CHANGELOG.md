@@ -1,5 +1,11 @@
 # @omnidotdev/vortex-app
 
+## 0.1.1
+
+### Patch Changes
+
+- [#143](https://github.com/omnidotdev/vortex-app/pull/143) [`3108616`](https://github.com/omnidotdev/vortex-app/commit/3108616853aca3d5f608760594404ac21798ff8e) Thanks [@coopbri](https://github.com/coopbri)! - Say on the pricing page that the Pro and Team free trial needs a card to start and charges nothing until it ends
+
 ## 0.1.0
 
 ### Minor Changes
