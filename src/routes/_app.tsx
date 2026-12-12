@@ -1,4 +1,8 @@
-import { accountUrl, useIdentitySync } from "@omnidotdev/providers/react";
+import {
+  SessionRecoveryNotice,
+  accountUrl,
+  useIdentitySync,
+} from "@omnidotdev/providers/react";
 import { LogoLockup } from "@omnidotdev/thornberry/logo-lockup";
 import {
   SheetBackdrop,
@@ -17,6 +21,7 @@ import {
   redirect,
   useMatches,
   useParams,
+  useRouter,
 } from "@tanstack/react-router";
 import {
   Activity,
@@ -33,7 +38,7 @@ import { useEffect, useState } from "react";
 import { RiDiscordLine as DiscordIcon } from "react-icons/ri";
 
 import WorkspaceSwitcher from "@/components/layout/WorkspaceSwitcher";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { followSignOut, followSwitch } from "@/lib/auth/followIdentity";
 import signOut from "@/lib/auth/signOut";
 import app from "@/lib/config/app.config";
@@ -74,7 +79,12 @@ export const Route = createFileRoute("/_app")({
 
     const { workspaceSlug } = params as { workspaceSlug?: string };
 
-    if (!workspaceSlug) {
+    // A sign-in Omni ended carries no workspaces, so skip the lookup (which
+    // would report the workspace missing) and let the layout restore it
+    const needsSignIn =
+      session.authStatus === "ended" || session.authStatus === "degraded";
+
+    if (!workspaceSlug || needsSignIn) {
       return { organizationId: undefined };
     }
 
@@ -144,14 +154,19 @@ export const Route = createFileRoute("/_app")({
 function AuthenticatedLayout() {
   const loaderData = Route.useLoaderData();
   const { session, authBaseUrl } = Route.useRouteContext();
+  const router = useRouter();
 
-  // Stay signed in as the same account as Omni: follow a switch or sign-out
-  // made in another app
-  useIdentitySync({
+  // Stay signed in as the same account as Omni (follow a switch or sign-out
+  // made in another app), and restore a sign-in Omni ended, once across every
+  // tab so tabs never race each other's sign-in
+  const { recovery, signInAgain } = useIdentitySync({
     authBaseUrl,
     subject: session?.user?.identityProviderId,
+    authStatus: session?.authStatus,
+    idpSessionHash: session?.idpSessionHash,
     onSignedOut: followSignOut,
     onSwitched: followSwitch,
+    recheck: () => router.invalidate(),
   });
 
   // Hide AppSidebar when in workflow editor (it has its own sidebar)
@@ -183,7 +198,20 @@ function AuthenticatedLayout() {
 
           {/* Main content */}
           <main className="min-w-0 flex-1 overflow-auto">
-            <Outlet />
+            {recovery === "idle" ? (
+              <Outlet />
+            ) : (
+              // A sign-in that ended shows a short wait while it is restored,
+              // or a "Sign in again" prompt, never empty pages
+              <SessionRecoveryNotice
+                recovery={recovery}
+                onSignIn={signInAgain}
+                className="mx-auto flex flex-col items-center gap-3 px-4 py-24 text-center"
+                titleClassName="text-xl font-semibold"
+                textClassName="text-muted-foreground text-sm"
+                buttonClassName={buttonVariants({ className: "mt-2" })}
+              />
+            )}
           </main>
         </div>
       </SidebarProvider>
