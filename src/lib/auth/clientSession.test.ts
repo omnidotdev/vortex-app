@@ -23,6 +23,7 @@ const authSession: GetAuthSession = {
   },
   accessToken: "at_live",
   authStatus: "active",
+  idpSessionHash: "hash_1",
   organizations: [],
 };
 
@@ -53,6 +54,8 @@ describe("toClientSession", () => {
       },
       accessToken: "at_live",
       organizations: [],
+      authStatus: "active",
+      idpSessionHash: "hash_1",
     });
   });
 });
