@@ -1,4 +1,12 @@
-import { ScrollArea } from "@omnidotdev/thornberry/scroll-area";
+import {
+  ScrollArea,
+  ScrollAreaContent,
+  ScrollAreaRoot,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaViewport,
+} from "@omnidotdev/thornberry/scroll-area";
+import { useScrollAnchor } from "@omnidotdev/thornberry/use-scroll-anchor";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import {
@@ -98,14 +106,11 @@ export function RunDetail({
   const steps =
     streamedSteps.length > 0 ? streamedSteps : run.workflowStepLogs.nodes;
 
-  // Ref for auto-scrolling the events log to the bottom
-  const eventsEndRef = useRef<HTMLDivElement>(null);
-
-  // Auto-scroll events log to bottom on new events
-  // biome-ignore lint/correctness/useExhaustiveDependencies: intentionally re-run when event count changes
-  useEffect(() => {
-    eventsEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [events.length]);
+  // The live events log follows new events while the reader is at the
+  // bottom, and keeps their place when they scroll up to read or the window
+  // is resized. It scrolls only its own pane, never the sidebar or the page
+  const eventsViewportRef = useRef<HTMLDivElement>(null);
+  useScrollAnchor(eventsViewportRef);
 
   // Notify parent of step status changes for canvas highlighting
   useEffect(() => {
@@ -196,33 +201,39 @@ export function RunDetail({
               Live Events
             </span>
           </div>
-          <ScrollArea className="max-h-36" viewportClassName="max-h-36">
-            <div className="space-y-0.5 px-4 pb-3">
-              {events.map((event, index) => (
-                <div
-                  key={`event-${index}`}
-                  className="flex gap-2 rounded px-2 py-1 font-mono text-xs hover:bg-muted/50"
-                >
-                  {event.type && (
-                    <span className="shrink-0 text-primary">{event.type}</span>
-                  )}
-                  {event.data !== undefined && (
-                    <span className="min-w-0 truncate text-muted-foreground">
-                      {typeof event.data === "string"
-                        ? event.data
-                        : JSON.stringify(event.data)}
-                    </span>
-                  )}
-                  {!event.type && !event.data && (
-                    <span className="text-muted-foreground">
-                      {JSON.stringify(event)}
-                    </span>
-                  )}
-                </div>
-              ))}
-              <div ref={eventsEndRef} />
-            </div>
-          </ScrollArea>
+          <ScrollAreaRoot className="max-h-36">
+            <ScrollAreaViewport ref={eventsViewportRef} className="max-h-36">
+              <ScrollAreaContent className="space-y-0.5 px-4 pb-3">
+                {events.map((event, index) => (
+                  <div
+                    key={`event-${index}`}
+                    className="flex gap-2 rounded px-2 py-1 font-mono text-xs hover:bg-muted/50"
+                  >
+                    {event.type && (
+                      <span className="shrink-0 text-primary">
+                        {event.type}
+                      </span>
+                    )}
+                    {event.data !== undefined && (
+                      <span className="min-w-0 truncate text-muted-foreground">
+                        {typeof event.data === "string"
+                          ? event.data
+                          : JSON.stringify(event.data)}
+                      </span>
+                    )}
+                    {!event.type && !event.data && (
+                      <span className="text-muted-foreground">
+                        {JSON.stringify(event)}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </ScrollAreaContent>
+            </ScrollAreaViewport>
+            <ScrollAreaScrollbar>
+              <ScrollAreaThumb />
+            </ScrollAreaScrollbar>
+          </ScrollAreaRoot>
         </div>
       )}
 
