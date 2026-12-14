@@ -1,5 +1,11 @@
+import { safeReturnPath } from "@omnidotdev/providers/react";
 import { AppFooter } from "@omnidotdev/thornberry/app-footer";
-import { Link, Outlet, createFileRoute } from "@tanstack/react-router";
+import {
+  Link,
+  Outlet,
+  createFileRoute,
+  useSearch,
+} from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { LuLinkedin as LinkedinIcon } from "react-icons/lu";
@@ -22,6 +28,7 @@ export const Route = createFileRoute("/_public")({
  */
 function PublicLayout() {
   const { session } = Route.useRouteContext();
+  const search = useSearch({ strict: false }) as { redirect?: unknown };
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Only treat the user as "signed in" if fully provisioned (has rowId)
@@ -32,7 +39,8 @@ function PublicLayout() {
   const handleSignIn = () => {
     authClient.signIn.social({
       provider: "omni",
-      callbackURL: "/workspaces",
+      // return to the page asked for, when the landing carries one
+      callbackURL: safeReturnPath(search.redirect) ?? "/workspaces",
     });
   };
 

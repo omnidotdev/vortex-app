@@ -62,10 +62,11 @@ const eventsProvider = {
 
 export const Route = createFileRoute("/_app")({
   loader: async () => await getSidebarState(),
-  beforeLoad: async ({ params, context: { session } }) => {
-    // If no session at all, redirect to landing
+  beforeLoad: async ({ params, context: { session }, location }) => {
+    // If no session at all, redirect to landing, keeping the page asked for
+    // (an email link, say) through sign-in
     if (!session?.user) {
-      throw redirect({ to: "/" });
+      throw redirect({ to: "/", search: { redirect: location.href } });
     }
 
     // If user exists but rowId is missing, the session may be freshly created
