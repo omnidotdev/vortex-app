@@ -1,4 +1,8 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import {
+  startSignInOnce,
+  validateReturnSearch,
+} from "@omnidotdev/providers/react";
+import { Link, createFileRoute, redirect } from "@tanstack/react-router";
 import {
   ArrowRight,
   CheckCircle2,
@@ -10,6 +14,7 @@ import {
   Workflow,
   Zap,
 } from "lucide-react";
+import { useCallback, useEffect } from "react";
 import { LuGithub as GithubIcon } from "react-icons/lu";
 
 import { Button } from "@/components/ui/button";
@@ -19,6 +24,14 @@ import app from "@/lib/config/app.config";
 import type { CSSProperties, ReactNode } from "react";
 
 export const Route = createFileRoute("/_public/")({
+  // A signed-in page reached while signed out arrives with that page in
+  // `redirect` (same-origin paths only), and sign-in returns to it
+  validateSearch: validateReturnSearch,
+  beforeLoad: ({ context: { session }, search }) => {
+    if (session?.user?.rowId && search.redirect) {
+      throw redirect({ href: search.redirect });
+    }
+  },
   component: LandingPage,
 });
 
@@ -100,13 +113,22 @@ const swirlStyle: CSSProperties = {
 function LandingPage() {
   const { session } = Route.useRouteContext();
   const isAuthenticated = !!session?.user?.rowId;
+  const { redirect: returnTo } = Route.useSearch();
 
-  const handleSignIn = () => {
-    authClient.signIn.social({
-      provider: "omni",
-      callbackURL: "/workspaces",
-    });
-  };
+  const handleSignIn = useCallback(
+    () =>
+      authClient.signIn.social({
+        provider: "omni",
+        callbackURL: returnTo ?? "/workspaces",
+      }),
+    [returnTo],
+  );
+
+  // A link to a signed-in page goes straight on to sign-in; one tab starts
+  // it and the others reload once it is done
+  useEffect(() => {
+    if (returnTo) startSignInOnce(() => handleSignIn());
+  }, [returnTo, handleSignIn]);
 
   return (
     <div className="relative">
