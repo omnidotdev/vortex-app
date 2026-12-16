@@ -25,6 +25,7 @@ import { fetchSession } from "@/server/functions/auth";
 import { getTheme } from "@/server/functions/theme";
 
 import type { QueryClient } from "@tanstack/react-query";
+import type { ErrorComponentProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { ClientSession } from "@/lib/auth/clientSession";
 import type { Theme } from "@/providers/ThemeProvider";
@@ -124,7 +125,7 @@ export const Route = createRootRouteWithContext<{
   component: RootComponent,
 });
 
-function ErrorComponent({ error }: { error: Error }) {
+function ErrorComponent({ error }: ErrorComponentProps) {
   useEffect(() => {
     console.error(error);
   }, [error]);
