@@ -80,7 +80,9 @@ const auth = betterAuth({
           ],
           accessType: "offline",
           pkce: true,
-          prompt: "login",
+          // No forced `prompt`: a live Omni session signs the user straight in.
+          // Switching accounts uses `prompt=select_account`, and sign-out ends the
+          // Omni session too, so another account can sign in afterwards
           // better-auth 1.7 tightened the mapped-user return type; the IDP's
           // custom `email_verified`/`picture` claims arrive untyped, so coerce
           mapProfileToUser: (profile) => ({

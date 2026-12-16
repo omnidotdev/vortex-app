@@ -26,6 +26,7 @@ import {
 import {
   Activity,
   AlertTriangle,
+  ArrowLeftRight,
   BookOpen,
   ExternalLink,
   LogOut,
@@ -41,6 +42,7 @@ import WorkspaceSwitcher from "@/components/layout/WorkspaceSwitcher";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { followSignOut, followSwitch } from "@/lib/auth/followIdentity";
 import signOut from "@/lib/auth/signOut";
+import switchAccount from "@/lib/auth/switchAccount";
 import app from "@/lib/config/app.config";
 import { ACCOUNT_URL } from "@/lib/config/env.config";
 import { EventsProvider } from "@/providers/EventsProvider";
@@ -467,6 +469,15 @@ function MobileHeader() {
                     variant="ghost"
                     size="sm"
                     className="mt-3 w-full justify-start text-muted-foreground"
+                    onClick={() => void switchAccount()}
+                  >
+                    <ArrowLeftRight className="mr-2 h-4 w-4" />
+                    Switch account
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="mt-3 w-full justify-start text-muted-foreground"
                     onClick={signOut}
                   >
                     <LogOut className="mr-2 h-4 w-4" />
@@ -678,6 +689,15 @@ function AppSidebar() {
             </a>
           )}
 
+          <Button
+            variant="ghost"
+            size="sm"
+            className="mt-3 w-full justify-start text-muted-foreground"
+            onClick={() => void switchAccount()}
+          >
+            <ArrowLeftRight className="mr-2 h-4 w-4" />
+            Switch account
+          </Button>
           <Button
             variant="ghost"
             size="sm"
