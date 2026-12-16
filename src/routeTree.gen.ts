@@ -9,45 +9,57 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as DemoRouteImport } from './routes/demo'
-import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AppRouteImport } from './routes/_app'
+import { Route as PublicRouteImport } from './routes/_public'
+import { Route as DemoRouteImport } from './routes/demo'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PublicIndexRouteImport } from './routes/_public/index'
-import { Route as ApiHealthRouteImport } from './routes/api/[_]health'
 import { Route as PublicPricingRouteImport } from './routes/_public/pricing'
-import { Route as AppWorkspacesIndexRouteImport } from './routes/_app/workspaces/index'
+import { Route as ApiHealthRouteImport } from './routes/api/[_]health'
 import { Route as AppAtChar123workspaceSlugChar125IndexRouteImport } from './routes/_app/@{$workspaceSlug}/index'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as PublicOauthErrorRouteImport } from './routes/_public/oauth/error'
+import { Route as AppWorkspacesIndexRouteImport } from './routes/_app/workspaces/index'
 import { Route as PublicOauthCallbackRouteImport } from './routes/_public/oauth/callback'
-import { Route as AppAtChar123workspaceSlugChar125WorkflowsIndexRouteImport } from './routes/_app/@{$workspaceSlug}/workflows/index'
-import { Route as AppAtChar123workspaceSlugChar125PluginsIndexRouteImport } from './routes/_app/@{$workspaceSlug}/plugins/index'
-import { Route as AppAtChar123workspaceSlugChar125MonitoringIndexRouteImport } from './routes/_app/@{$workspaceSlug}/monitoring/index'
-import { Route as AppAtChar123workspaceSlugChar125IntegrationsIndexRouteImport } from './routes/_app/@{$workspaceSlug}/integrations/index'
-import { Route as AppAtChar123workspaceSlugChar125EventsIndexRouteImport } from './routes/_app/@{$workspaceSlug}/events/index'
+import { Route as PublicOauthErrorRouteImport } from './routes/_public/oauth/error'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AppAtChar123workspaceSlugChar125DlqIndexRouteImport } from './routes/_app/@{$workspaceSlug}/dlq/index'
-import { Route as ApiRunsRunIdStreamRouteImport } from './routes/api/runs/$runId/stream'
-import { Route as AppAtChar123workspaceSlugChar125Char126SettingsRouteImport } from './routes/_app/@{$workspaceSlug}/~/settings'
-import { Route as AppAtChar123workspaceSlugChar125WorkflowsNewRouteImport } from './routes/_app/@{$workspaceSlug}/workflows/new'
-import { Route as AppAtChar123workspaceSlugChar125WorkflowsWorkflowIdRouteImport } from './routes/_app/@{$workspaceSlug}/workflows/$workflowId'
-import { Route as AppAtChar123workspaceSlugChar125PluginsPluginIdRouteImport } from './routes/_app/@{$workspaceSlug}/plugins/$pluginId'
-import { Route as AppAtChar123workspaceSlugChar125IntegrationsIntegrationIdRouteImport } from './routes/_app/@{$workspaceSlug}/integrations/$integrationId'
-import { Route as AppAtChar123workspaceSlugChar125EventsSandboxRouteImport } from './routes/_app/@{$workspaceSlug}/events/sandbox'
-import { Route as AppAtChar123workspaceSlugChar125EventsDiffRouteImport } from './routes/_app/@{$workspaceSlug}/events/diff'
+import { Route as AppAtChar123workspaceSlugChar125EventsIndexRouteImport } from './routes/_app/@{$workspaceSlug}/events/index'
 import { Route as AppAtChar123workspaceSlugChar125EventsSchemaNameRouteImport } from './routes/_app/@{$workspaceSlug}/events/$schemaName'
+import { Route as AppAtChar123workspaceSlugChar125EventsDiffRouteImport } from './routes/_app/@{$workspaceSlug}/events/diff'
+import { Route as AppAtChar123workspaceSlugChar125EventsSandboxRouteImport } from './routes/_app/@{$workspaceSlug}/events/sandbox'
+import { Route as AppAtChar123workspaceSlugChar125IntegrationsIndexRouteImport } from './routes/_app/@{$workspaceSlug}/integrations/index'
+import { Route as AppAtChar123workspaceSlugChar125IntegrationsIntegrationIdRouteImport } from './routes/_app/@{$workspaceSlug}/integrations/$integrationId'
+import { Route as AppAtChar123workspaceSlugChar125MonitoringIndexRouteImport } from './routes/_app/@{$workspaceSlug}/monitoring/index'
+import { Route as AppAtChar123workspaceSlugChar125PluginsIndexRouteImport } from './routes/_app/@{$workspaceSlug}/plugins/index'
+import { Route as AppAtChar123workspaceSlugChar125PluginsPluginIdRouteImport } from './routes/_app/@{$workspaceSlug}/plugins/$pluginId'
+import { Route as AppAtChar123workspaceSlugChar125WorkflowsIndexRouteImport } from './routes/_app/@{$workspaceSlug}/workflows/index'
+import { Route as AppAtChar123workspaceSlugChar125WorkflowsWorkflowIdRouteImport } from './routes/_app/@{$workspaceSlug}/workflows/$workflowId'
+import { Route as AppAtChar123workspaceSlugChar125WorkflowsNewRouteImport } from './routes/_app/@{$workspaceSlug}/workflows/new'
+import { Route as AppAtChar123workspaceSlugChar125Char126SettingsRouteImport } from './routes/_app/@{$workspaceSlug}/~/settings'
+import { Route as ApiRunsRunIdStreamRouteImport } from './routes/api/runs/$runId/stream'
 import { Route as AppAtChar123workspaceSlugChar125Char126MembersIndexRouteImport } from './routes/_app/@{$workspaceSlug}/~/members/index'
 
-const DemoRoute = DemoRouteImport.update({
-  id: '/demo',
-  path: '/demo',
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicRoute = PublicRouteImport.update({
   id: '/_public',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppRoute = AppRouteImport.update({
-  id: '/_app',
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicIndexRoute = PublicIndexRouteImport.update({
@@ -55,20 +67,15 @@ const PublicIndexRoute = PublicIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PublicRoute,
 } as any)
-const ApiHealthRoute = ApiHealthRouteImport.update({
-  id: '/api/_health',
-  path: '/api/_health',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PublicPricingRoute = PublicPricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
   getParentRoute: () => PublicRoute,
 } as any)
-const AppWorkspacesIndexRoute = AppWorkspacesIndexRouteImport.update({
-  id: '/workspaces/',
-  path: '/workspaces/',
-  getParentRoute: () => AppRoute,
+const ApiHealthRoute = ApiHealthRouteImport.update({
+  id: '/api/_health',
+  path: '/api/_health',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AppAtChar123workspaceSlugChar125IndexRoute =
   AppAtChar123workspaceSlugChar125IndexRouteImport.update({
@@ -76,43 +83,30 @@ const AppAtChar123workspaceSlugChar125IndexRoute =
     path: '/@{$workspaceSlug}/',
     getParentRoute: () => AppRoute,
   } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PublicOauthErrorRoute = PublicOauthErrorRouteImport.update({
-  id: '/oauth/error',
-  path: '/oauth/error',
-  getParentRoute: () => PublicRoute,
+const AppWorkspacesIndexRoute = AppWorkspacesIndexRouteImport.update({
+  id: '/workspaces/',
+  path: '/workspaces/',
+  getParentRoute: () => AppRoute,
 } as any)
 const PublicOauthCallbackRoute = PublicOauthCallbackRouteImport.update({
   id: '/oauth/callback',
   path: '/oauth/callback',
   getParentRoute: () => PublicRoute,
 } as any)
-const AppAtChar123workspaceSlugChar125WorkflowsIndexRoute =
-  AppAtChar123workspaceSlugChar125WorkflowsIndexRouteImport.update({
-    id: '/@{$workspaceSlug}/workflows/',
-    path: '/@{$workspaceSlug}/workflows/',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppAtChar123workspaceSlugChar125PluginsIndexRoute =
-  AppAtChar123workspaceSlugChar125PluginsIndexRouteImport.update({
-    id: '/@{$workspaceSlug}/plugins/',
-    path: '/@{$workspaceSlug}/plugins/',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppAtChar123workspaceSlugChar125MonitoringIndexRoute =
-  AppAtChar123workspaceSlugChar125MonitoringIndexRouteImport.update({
-    id: '/@{$workspaceSlug}/monitoring/',
-    path: '/@{$workspaceSlug}/monitoring/',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppAtChar123workspaceSlugChar125IntegrationsIndexRoute =
-  AppAtChar123workspaceSlugChar125IntegrationsIndexRouteImport.update({
-    id: '/@{$workspaceSlug}/integrations/',
-    path: '/@{$workspaceSlug}/integrations/',
+const PublicOauthErrorRoute = PublicOauthErrorRouteImport.update({
+  id: '/oauth/error',
+  path: '/oauth/error',
+  getParentRoute: () => PublicRoute,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppAtChar123workspaceSlugChar125DlqIndexRoute =
+  AppAtChar123workspaceSlugChar125DlqIndexRouteImport.update({
+    id: '/@{$workspaceSlug}/dlq/',
+    path: '/@{$workspaceSlug}/dlq/',
     getParentRoute: () => AppRoute,
   } as any)
 const AppAtChar123workspaceSlugChar125EventsIndexRoute =
@@ -121,51 +115,10 @@ const AppAtChar123workspaceSlugChar125EventsIndexRoute =
     path: '/@{$workspaceSlug}/events/',
     getParentRoute: () => AppRoute,
   } as any)
-const AppAtChar123workspaceSlugChar125DlqIndexRoute =
-  AppAtChar123workspaceSlugChar125DlqIndexRouteImport.update({
-    id: '/@{$workspaceSlug}/dlq/',
-    path: '/@{$workspaceSlug}/dlq/',
-    getParentRoute: () => AppRoute,
-  } as any)
-const ApiRunsRunIdStreamRoute = ApiRunsRunIdStreamRouteImport.update({
-  id: '/api/runs/$runId/stream',
-  path: '/api/runs/$runId/stream',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppAtChar123workspaceSlugChar125Char126SettingsRoute =
-  AppAtChar123workspaceSlugChar125Char126SettingsRouteImport.update({
-    id: '/@{$workspaceSlug}/~/settings',
-    path: '/@{$workspaceSlug}/~/settings',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppAtChar123workspaceSlugChar125WorkflowsNewRoute =
-  AppAtChar123workspaceSlugChar125WorkflowsNewRouteImport.update({
-    id: '/@{$workspaceSlug}/workflows/new',
-    path: '/@{$workspaceSlug}/workflows/new',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppAtChar123workspaceSlugChar125WorkflowsWorkflowIdRoute =
-  AppAtChar123workspaceSlugChar125WorkflowsWorkflowIdRouteImport.update({
-    id: '/@{$workspaceSlug}/workflows/$workflowId',
-    path: '/@{$workspaceSlug}/workflows/$workflowId',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppAtChar123workspaceSlugChar125PluginsPluginIdRoute =
-  AppAtChar123workspaceSlugChar125PluginsPluginIdRouteImport.update({
-    id: '/@{$workspaceSlug}/plugins/$pluginId',
-    path: '/@{$workspaceSlug}/plugins/$pluginId',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppAtChar123workspaceSlugChar125IntegrationsIntegrationIdRoute =
-  AppAtChar123workspaceSlugChar125IntegrationsIntegrationIdRouteImport.update({
-    id: '/@{$workspaceSlug}/integrations/$integrationId',
-    path: '/@{$workspaceSlug}/integrations/$integrationId',
-    getParentRoute: () => AppRoute,
-  } as any)
-const AppAtChar123workspaceSlugChar125EventsSandboxRoute =
-  AppAtChar123workspaceSlugChar125EventsSandboxRouteImport.update({
-    id: '/@{$workspaceSlug}/events/sandbox',
-    path: '/@{$workspaceSlug}/events/sandbox',
+const AppAtChar123workspaceSlugChar125EventsSchemaNameRoute =
+  AppAtChar123workspaceSlugChar125EventsSchemaNameRouteImport.update({
+    id: '/@{$workspaceSlug}/events/$schemaName',
+    path: '/@{$workspaceSlug}/events/$schemaName',
     getParentRoute: () => AppRoute,
   } as any)
 const AppAtChar123workspaceSlugChar125EventsDiffRoute =
@@ -174,12 +127,71 @@ const AppAtChar123workspaceSlugChar125EventsDiffRoute =
     path: '/@{$workspaceSlug}/events/diff',
     getParentRoute: () => AppRoute,
   } as any)
-const AppAtChar123workspaceSlugChar125EventsSchemaNameRoute =
-  AppAtChar123workspaceSlugChar125EventsSchemaNameRouteImport.update({
-    id: '/@{$workspaceSlug}/events/$schemaName',
-    path: '/@{$workspaceSlug}/events/$schemaName',
+const AppAtChar123workspaceSlugChar125EventsSandboxRoute =
+  AppAtChar123workspaceSlugChar125EventsSandboxRouteImport.update({
+    id: '/@{$workspaceSlug}/events/sandbox',
+    path: '/@{$workspaceSlug}/events/sandbox',
     getParentRoute: () => AppRoute,
   } as any)
+const AppAtChar123workspaceSlugChar125IntegrationsIndexRoute =
+  AppAtChar123workspaceSlugChar125IntegrationsIndexRouteImport.update({
+    id: '/@{$workspaceSlug}/integrations/',
+    path: '/@{$workspaceSlug}/integrations/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppAtChar123workspaceSlugChar125IntegrationsIntegrationIdRoute =
+  AppAtChar123workspaceSlugChar125IntegrationsIntegrationIdRouteImport.update({
+    id: '/@{$workspaceSlug}/integrations/$integrationId',
+    path: '/@{$workspaceSlug}/integrations/$integrationId',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppAtChar123workspaceSlugChar125MonitoringIndexRoute =
+  AppAtChar123workspaceSlugChar125MonitoringIndexRouteImport.update({
+    id: '/@{$workspaceSlug}/monitoring/',
+    path: '/@{$workspaceSlug}/monitoring/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppAtChar123workspaceSlugChar125PluginsIndexRoute =
+  AppAtChar123workspaceSlugChar125PluginsIndexRouteImport.update({
+    id: '/@{$workspaceSlug}/plugins/',
+    path: '/@{$workspaceSlug}/plugins/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppAtChar123workspaceSlugChar125PluginsPluginIdRoute =
+  AppAtChar123workspaceSlugChar125PluginsPluginIdRouteImport.update({
+    id: '/@{$workspaceSlug}/plugins/$pluginId',
+    path: '/@{$workspaceSlug}/plugins/$pluginId',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppAtChar123workspaceSlugChar125WorkflowsIndexRoute =
+  AppAtChar123workspaceSlugChar125WorkflowsIndexRouteImport.update({
+    id: '/@{$workspaceSlug}/workflows/',
+    path: '/@{$workspaceSlug}/workflows/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppAtChar123workspaceSlugChar125WorkflowsWorkflowIdRoute =
+  AppAtChar123workspaceSlugChar125WorkflowsWorkflowIdRouteImport.update({
+    id: '/@{$workspaceSlug}/workflows/$workflowId',
+    path: '/@{$workspaceSlug}/workflows/$workflowId',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppAtChar123workspaceSlugChar125WorkflowsNewRoute =
+  AppAtChar123workspaceSlugChar125WorkflowsNewRouteImport.update({
+    id: '/@{$workspaceSlug}/workflows/new',
+    path: '/@{$workspaceSlug}/workflows/new',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppAtChar123workspaceSlugChar125Char126SettingsRoute =
+  AppAtChar123workspaceSlugChar125Char126SettingsRouteImport.update({
+    id: '/@{$workspaceSlug}/~/settings',
+    path: '/@{$workspaceSlug}/~/settings',
+    getParentRoute: () => AppRoute,
+  } as any)
+const ApiRunsRunIdStreamRoute = ApiRunsRunIdStreamRouteImport.update({
+  id: '/api/runs/$runId/stream',
+  path: '/api/runs/$runId/stream',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppAtChar123workspaceSlugChar125Char126MembersIndexRoute =
   AppAtChar123workspaceSlugChar125Char126MembersIndexRouteImport.update({
     id: '/@{$workspaceSlug}/~/members/',
@@ -190,6 +202,8 @@ const AppAtChar123workspaceSlugChar125Char126MembersIndexRoute =
 export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
   '/demo': typeof DemoRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/pricing': typeof PublicPricingRoute
   '/api/_health': typeof ApiHealthRoute
   '/oauth/callback': typeof PublicOauthCallbackRoute
@@ -217,6 +231,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof PublicIndexRoute
   '/demo': typeof DemoRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/pricing': typeof PublicPricingRoute
   '/api/_health': typeof ApiHealthRoute
   '/oauth/callback': typeof PublicOauthCallbackRoute
@@ -246,6 +262,8 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_public': typeof PublicRouteWithChildren
   '/demo': typeof DemoRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_public/pricing': typeof PublicPricingRoute
   '/api/_health': typeof ApiHealthRoute
   '/_public/': typeof PublicIndexRoute
@@ -276,6 +294,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/demo'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/pricing'
     | '/api/_health'
     | '/oauth/callback'
@@ -303,6 +323,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/demo'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/pricing'
     | '/api/_health'
     | '/oauth/callback'
@@ -331,6 +353,8 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_public'
     | '/demo'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/_public/pricing'
     | '/api/_health'
     | '/_public/'
@@ -361,6 +385,8 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   PublicRoute: typeof PublicRouteWithChildren
   DemoRoute: typeof DemoRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiRunsRunIdStreamRoute: typeof ApiRunsRunIdStreamRoute
@@ -368,11 +394,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/demo': {
-      id: '/demo'
-      path: '/demo'
-      fullPath: '/demo'
-      preLoaderRoute: typeof DemoRouteImport
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_public': {
@@ -382,11 +408,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app': {
-      id: '/_app'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AppRouteImport
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_public/': {
@@ -396,13 +436,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicIndexRouteImport
       parentRoute: typeof PublicRoute
     }
-    '/api/_health': {
-      id: '/api/_health'
-      path: '/api/_health'
-      fullPath: '/api/_health'
-      preLoaderRoute: typeof ApiHealthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_public/pricing': {
       id: '/_public/pricing'
       path: '/pricing'
@@ -410,12 +443,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicPricingRouteImport
       parentRoute: typeof PublicRoute
     }
-    '/_app/workspaces/': {
-      id: '/_app/workspaces/'
-      path: '/workspaces'
-      fullPath: '/workspaces/'
-      preLoaderRoute: typeof AppWorkspacesIndexRouteImport
-      parentRoute: typeof AppRoute
+    '/api/_health': {
+      id: '/api/_health'
+      path: '/api/_health'
+      fullPath: '/api/_health'
+      preLoaderRoute: typeof ApiHealthRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_app/@{$workspaceSlug}/': {
       id: '/_app/@{$workspaceSlug}/'
@@ -424,19 +457,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAtChar123workspaceSlugChar125IndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_public/oauth/error': {
-      id: '/_public/oauth/error'
-      path: '/oauth/error'
-      fullPath: '/oauth/error'
-      preLoaderRoute: typeof PublicOauthErrorRouteImport
-      parentRoute: typeof PublicRoute
+    '/_app/workspaces/': {
+      id: '/_app/workspaces/'
+      path: '/workspaces'
+      fullPath: '/workspaces/'
+      preLoaderRoute: typeof AppWorkspacesIndexRouteImport
+      parentRoute: typeof AppRoute
     }
     '/_public/oauth/callback': {
       id: '/_public/oauth/callback'
@@ -445,32 +471,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicOauthCallbackRouteImport
       parentRoute: typeof PublicRoute
     }
-    '/_app/@{$workspaceSlug}/workflows/': {
-      id: '/_app/@{$workspaceSlug}/workflows/'
-      path: '/@{$workspaceSlug}/workflows'
-      fullPath: '/@{$workspaceSlug}/workflows/'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125WorkflowsIndexRouteImport
-      parentRoute: typeof AppRoute
+    '/_public/oauth/error': {
+      id: '/_public/oauth/error'
+      path: '/oauth/error'
+      fullPath: '/oauth/error'
+      preLoaderRoute: typeof PublicOauthErrorRouteImport
+      parentRoute: typeof PublicRoute
     }
-    '/_app/@{$workspaceSlug}/plugins/': {
-      id: '/_app/@{$workspaceSlug}/plugins/'
-      path: '/@{$workspaceSlug}/plugins'
-      fullPath: '/@{$workspaceSlug}/plugins/'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125PluginsIndexRouteImport
-      parentRoute: typeof AppRoute
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_app/@{$workspaceSlug}/monitoring/': {
-      id: '/_app/@{$workspaceSlug}/monitoring/'
-      path: '/@{$workspaceSlug}/monitoring'
-      fullPath: '/@{$workspaceSlug}/monitoring/'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125MonitoringIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/@{$workspaceSlug}/integrations/': {
-      id: '/_app/@{$workspaceSlug}/integrations/'
-      path: '/@{$workspaceSlug}/integrations'
-      fullPath: '/@{$workspaceSlug}/integrations/'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125IntegrationsIndexRouteImport
+    '/_app/@{$workspaceSlug}/dlq/': {
+      id: '/_app/@{$workspaceSlug}/dlq/'
+      path: '/@{$workspaceSlug}/dlq'
+      fullPath: '/@{$workspaceSlug}/dlq/'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125DlqIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/@{$workspaceSlug}/events/': {
@@ -480,60 +499,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAtChar123workspaceSlugChar125EventsIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/@{$workspaceSlug}/dlq/': {
-      id: '/_app/@{$workspaceSlug}/dlq/'
-      path: '/@{$workspaceSlug}/dlq'
-      fullPath: '/@{$workspaceSlug}/dlq/'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125DlqIndexRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/api/runs/$runId/stream': {
-      id: '/api/runs/$runId/stream'
-      path: '/api/runs/$runId/stream'
-      fullPath: '/api/runs/$runId/stream'
-      preLoaderRoute: typeof ApiRunsRunIdStreamRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_app/@{$workspaceSlug}/~/settings': {
-      id: '/_app/@{$workspaceSlug}/~/settings'
-      path: '/@{$workspaceSlug}/~/settings'
-      fullPath: '/@{$workspaceSlug}/~/settings'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125Char126SettingsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/@{$workspaceSlug}/workflows/new': {
-      id: '/_app/@{$workspaceSlug}/workflows/new'
-      path: '/@{$workspaceSlug}/workflows/new'
-      fullPath: '/@{$workspaceSlug}/workflows/new'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125WorkflowsNewRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/@{$workspaceSlug}/workflows/$workflowId': {
-      id: '/_app/@{$workspaceSlug}/workflows/$workflowId'
-      path: '/@{$workspaceSlug}/workflows/$workflowId'
-      fullPath: '/@{$workspaceSlug}/workflows/$workflowId'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125WorkflowsWorkflowIdRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/@{$workspaceSlug}/plugins/$pluginId': {
-      id: '/_app/@{$workspaceSlug}/plugins/$pluginId'
-      path: '/@{$workspaceSlug}/plugins/$pluginId'
-      fullPath: '/@{$workspaceSlug}/plugins/$pluginId'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125PluginsPluginIdRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/@{$workspaceSlug}/integrations/$integrationId': {
-      id: '/_app/@{$workspaceSlug}/integrations/$integrationId'
-      path: '/@{$workspaceSlug}/integrations/$integrationId'
-      fullPath: '/@{$workspaceSlug}/integrations/$integrationId'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125IntegrationsIntegrationIdRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/@{$workspaceSlug}/events/sandbox': {
-      id: '/_app/@{$workspaceSlug}/events/sandbox'
-      path: '/@{$workspaceSlug}/events/sandbox'
-      fullPath: '/@{$workspaceSlug}/events/sandbox'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125EventsSandboxRouteImport
+    '/_app/@{$workspaceSlug}/events/$schemaName': {
+      id: '/_app/@{$workspaceSlug}/events/$schemaName'
+      path: '/@{$workspaceSlug}/events/$schemaName'
+      fullPath: '/@{$workspaceSlug}/events/$schemaName'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125EventsSchemaNameRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/@{$workspaceSlug}/events/diff': {
@@ -543,12 +513,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAtChar123workspaceSlugChar125EventsDiffRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/@{$workspaceSlug}/events/$schemaName': {
-      id: '/_app/@{$workspaceSlug}/events/$schemaName'
-      path: '/@{$workspaceSlug}/events/$schemaName'
-      fullPath: '/@{$workspaceSlug}/events/$schemaName'
-      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125EventsSchemaNameRouteImport
+    '/_app/@{$workspaceSlug}/events/sandbox': {
+      id: '/_app/@{$workspaceSlug}/events/sandbox'
+      path: '/@{$workspaceSlug}/events/sandbox'
+      fullPath: '/@{$workspaceSlug}/events/sandbox'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125EventsSandboxRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/_app/@{$workspaceSlug}/integrations/': {
+      id: '/_app/@{$workspaceSlug}/integrations/'
+      path: '/@{$workspaceSlug}/integrations'
+      fullPath: '/@{$workspaceSlug}/integrations/'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125IntegrationsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/@{$workspaceSlug}/integrations/$integrationId': {
+      id: '/_app/@{$workspaceSlug}/integrations/$integrationId'
+      path: '/@{$workspaceSlug}/integrations/$integrationId'
+      fullPath: '/@{$workspaceSlug}/integrations/$integrationId'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125IntegrationsIntegrationIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/@{$workspaceSlug}/monitoring/': {
+      id: '/_app/@{$workspaceSlug}/monitoring/'
+      path: '/@{$workspaceSlug}/monitoring'
+      fullPath: '/@{$workspaceSlug}/monitoring/'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125MonitoringIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/@{$workspaceSlug}/plugins/': {
+      id: '/_app/@{$workspaceSlug}/plugins/'
+      path: '/@{$workspaceSlug}/plugins'
+      fullPath: '/@{$workspaceSlug}/plugins/'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125PluginsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/@{$workspaceSlug}/plugins/$pluginId': {
+      id: '/_app/@{$workspaceSlug}/plugins/$pluginId'
+      path: '/@{$workspaceSlug}/plugins/$pluginId'
+      fullPath: '/@{$workspaceSlug}/plugins/$pluginId'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125PluginsPluginIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/@{$workspaceSlug}/workflows/': {
+      id: '/_app/@{$workspaceSlug}/workflows/'
+      path: '/@{$workspaceSlug}/workflows'
+      fullPath: '/@{$workspaceSlug}/workflows/'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125WorkflowsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/@{$workspaceSlug}/workflows/$workflowId': {
+      id: '/_app/@{$workspaceSlug}/workflows/$workflowId'
+      path: '/@{$workspaceSlug}/workflows/$workflowId'
+      fullPath: '/@{$workspaceSlug}/workflows/$workflowId'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125WorkflowsWorkflowIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/@{$workspaceSlug}/workflows/new': {
+      id: '/_app/@{$workspaceSlug}/workflows/new'
+      path: '/@{$workspaceSlug}/workflows/new'
+      fullPath: '/@{$workspaceSlug}/workflows/new'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125WorkflowsNewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/@{$workspaceSlug}/~/settings': {
+      id: '/_app/@{$workspaceSlug}/~/settings'
+      path: '/@{$workspaceSlug}/~/settings'
+      fullPath: '/@{$workspaceSlug}/~/settings'
+      preLoaderRoute: typeof AppAtChar123workspaceSlugChar125Char126SettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/api/runs/$runId/stream': {
+      id: '/api/runs/$runId/stream'
+      path: '/api/runs/$runId/stream'
+      fullPath: '/api/runs/$runId/stream'
+      preLoaderRoute: typeof ApiRunsRunIdStreamRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_app/@{$workspaceSlug}/~/members/': {
       id: '/_app/@{$workspaceSlug}/~/members/'
@@ -639,6 +679,8 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   PublicRoute: PublicRouteWithChildren,
   DemoRoute: DemoRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiRunsRunIdStreamRoute: ApiRunsRunIdStreamRoute,
