@@ -13,6 +13,7 @@ import {
 import { LayoutGridIcon } from "lucide-react";
 
 import { ACCOUNT_URL } from "@/lib/config/env.config";
+import { isWorkspaceHandle } from "@/lib/workspace/handle";
 import { workspaceSwitchTarget } from "@/lib/workspace/switchTarget";
 
 import type { ClientSession } from "@/lib/auth/clientSession";
@@ -55,8 +56,8 @@ const WorkspaceSwitcher = ({ onNavigate }: Props) => {
 
   if (!workspaceSlug || !workspaces.length) return null;
 
-  const current = workspaces.find(
-    (workspace) => workspace.slug === workspaceSlug,
+  const current = workspaces.find((workspace) =>
+    isWorkspaceHandle(workspace.slug, workspaceSlug),
   );
 
   const selectWorkspace = (id: string) => {

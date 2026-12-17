@@ -3,6 +3,7 @@ import {
   accountUrl,
   useIdentitySync,
 } from "@omnidotdev/providers/react";
+import { createLowercaseRedirect } from "@omnidotdev/providers/seo";
 import { LogoLockup } from "@omnidotdev/thornberry/logo-lockup";
 import {
   SheetBackdrop,
@@ -45,6 +46,7 @@ import signOut from "@/lib/auth/signOut";
 import switchAccount from "@/lib/auth/switchAccount";
 import app from "@/lib/config/app.config";
 import { ACCOUNT_URL } from "@/lib/config/env.config";
+import { isWorkspaceHandle } from "@/lib/workspace/handle";
 import { EventsProvider } from "@/providers/EventsProvider";
 import SidebarProvider from "@/providers/SidebarProvider";
 import { getOrganizationBySlug } from "@/server/functions/organizations";
@@ -62,9 +64,15 @@ const eventsProvider = {
   },
 };
 
+// pages here sit under `/@{workspaceSlug}` (or `/workspaces`), so segment 0 is
+// the handle: `/@Acme/workflows` moves to `/@acme/workflows` for good
+const toLowercase = createLowercaseRedirect({ redirect });
+
 export const Route = createFileRoute("/_app")({
   loader: async () => await getSidebarState(),
   beforeLoad: async ({ params, context: { session }, location }) => {
+    toLowercase({ location });
+
     // If no session at all, redirect to landing, keeping the page asked for
     // (an email link, say) through sign-in
     if (!session?.user) {
@@ -92,8 +100,8 @@ export const Route = createFileRoute("/_app")({
     }
 
     // workspaceSlug in the URL is the org slug from JWT claims
-    const orgFromClaim = session?.organizations?.find(
-      (org) => org.slug === workspaceSlug,
+    const orgFromClaim = session?.organizations?.find((org) =>
+      isWorkspaceHandle(org.slug, workspaceSlug),
     );
 
     if (orgFromClaim) {
