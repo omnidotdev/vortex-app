@@ -1,5 +1,25 @@
 # @omnidotdev/vortex-app
 
+## 0.1.2
+
+### Patch Changes
+
+- [#148](https://github.com/omnidotdev/vortex-app/pull/148) [`7c82ccf`](https://github.com/omnidotdev/vortex-app/commit/7c82ccfba20d4f8c8076277146da412fa9205963) Thanks [@coopbri](https://github.com/coopbri)! - A running workflow's live events log stays at its newest event when the window is resized, and scrolling up to read an earlier event is no longer pulled back down when new events arrive. Following new events no longer scrolls the sidebar or the page
+
+- [#153](https://github.com/omnidotdev/vortex-app/pull/153) [`dcef714`](https://github.com/omnidotdev/vortex-app/commit/dcef714d204eb211a0ab7a1ac58da96c7087029c) Thanks [@coopbri](https://github.com/coopbri)! - Fixed the maintenance page not showing when maintenance mode is turned on.
+
+- [#145](https://github.com/omnidotdev/vortex-app/pull/145) [`ddf6860`](https://github.com/omnidotdev/vortex-app/commit/ddf6860dd26ef87217d830e988eb5b8226399417) Thanks [@coopbri](https://github.com/coopbri)! - Signing out of Omni and back in somewhere else no longer leaves Vortex showing "Workspace not found". Vortex notices its sign-in ended and signs you back in on its own (with no prompt while your Omni sign-in is active), returning you to the same page. With several Vortex tabs open, one tab signs in and the others reload once it is done. If signing back in on its own does not work, the page offers a "Sign in again" button instead.
+
+- [#152](https://github.com/omnidotdev/vortex-app/pull/152) [`380361b`](https://github.com/omnidotdev/vortex-app/commit/380361bcd40c53eb350f2475d6822330c98b1120) Thanks [@coopbri](https://github.com/coopbri)! - The app now serves its own robots.txt and sitemap.xml, so search engines find its public pages at their current address. The structured data in each page's head is now escaped safely.
+
+- [#149](https://github.com/omnidotdev/vortex-app/pull/149) [`d0bb9b5`](https://github.com/omnidotdev/vortex-app/commit/d0bb9b577ae7ca9d30837cbdccc8909a35f6f334) Thanks [@coopbri](https://github.com/coopbri)! - Opening a Vortex link while signed out (a workflow or run link, say) now goes straight to sign-in and returns to that page afterwards, instead of landing on the home page.
+
+- [#154](https://github.com/omnidotdev/vortex-app/pull/154) [`a8ac116`](https://github.com/omnidotdev/vortex-app/commit/a8ac1165a226fdd3dad4355d35673edf5a2866da) Thanks [@coopbri](https://github.com/coopbri)! - Signing in now uses your existing Omni session instead of asking for your password again. Use "Switch account" or sign out to sign in as someone else.
+
+- [#155](https://github.com/omnidotdev/vortex-app/pull/155) [`b704dfc`](https://github.com/omnidotdev/vortex-app/commit/b704dfc7d3275df89e4298b90a65e4b887bafed8) Thanks [@coopbri](https://github.com/coopbri)! - Stay signed in when you sign in to another Omni app.
+
+- [#151](https://github.com/omnidotdev/vortex-app/pull/151) [`8fc5eab`](https://github.com/omnidotdev/vortex-app/commit/8fc5eab1a54fe8d6824c89655d3a149607a75ae4) Thanks [@coopbri](https://github.com/coopbri)! - Updates TanStack Start to fix a cross-site scripting issue.
+
 ## 0.1.1
 
 ### Patch Changes
