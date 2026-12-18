@@ -34,7 +34,7 @@ const faqItems = [
   {
     question: "What happens to my data if I cancel?",
     answer:
-      "You can export all your data at any time. After cancellation, your data will be retained for 30 days before being permanently deleted.",
+      "If you cancel your subscription, your data will be safe on our servers unless you explicitly reach out to us to permanently delete it, or we contact you to warn about deletion. We will never delete your data without your explicit consent or without fair warning from us.",
   },
   {
     question: "Can I switch between plans?",
@@ -129,7 +129,7 @@ function DefaultPricing() {
 
         <div className="mt-16">
           <div className="glow-lg rounded-2xl border border-primary/50 bg-card p-8">
-            <h3 className="font-semibold text-xl">Enterprise</h3>
+            <h3 className="font-semibold text-xl">Self-hosted</h3>
             <div className="mt-4">
               <span className="font-bold text-4xl">All Features</span>
             </div>
