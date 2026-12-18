@@ -20,6 +20,7 @@ export type PlanLimits = {
  * Components should prefer fetching live limits from the API.
  */
 const FALLBACK_BY_TIER: Record<Tier, PlanLimits> = {
+  // catalog-snapshot: vortex max_workflows max_executions_per_month custom_plugins (omni-api planConfigs.ts)
   free: {
     workflows: 5,
     executionsPerMonth: 2_500,
@@ -130,6 +131,7 @@ export function resolvePlanName(
 
 /** Free tier placeholder price for display */
 export const FREE_PRICE: Price = {
+  // catalog-snapshot: vortex description features max_workflows max_executions_per_month max_integrations max_users (omni-api planConfigs.ts)
   id: "free",
   active: true,
   currency: "usd",
