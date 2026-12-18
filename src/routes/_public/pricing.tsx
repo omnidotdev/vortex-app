@@ -42,6 +42,7 @@ const faqItems = [
       "Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately and we'll prorate the difference.",
   },
   {
+    // catalog-snapshot: vortex trialDays (omni-api planConfigs.ts)
     question: "Is there a free trial?",
     answer:
       "Yes, Pro and Team include a 14-day free trial. Starting it needs a card, and you're not charged until the trial ends. Cancel before then and you pay nothing. Vortex Free needs no card at all.",
@@ -192,6 +193,7 @@ function SaaSPricing() {
       (p: Price) =>
         p.metadata?.tier === "pro" && p.recurring?.interval === "year",
     );
+    // catalog-snapshot: vortex monthlyPrice yearlyPrice (omni-api planConfigs.ts)
     if (!monthlyPro?.unit_amount || !yearlyPro?.unit_amount) return 17;
     const fullYearly = monthlyPro.unit_amount * 12;
     return Math.round(
