@@ -9,8 +9,12 @@ import { authMiddleware } from "@/server/middleware";
 // them, so this app no longer exposes its own create/check server functions.
 // Only the read paths below remain, used to resolve a workspace by slug.
 
+// a workspace handle is lowercase, so a lookup asks for the lowercase form
 const getOrganizationBySlugSchema = z.object({
-  slug: z.string().min(1),
+  slug: z
+    .string()
+    .min(1)
+    .transform((slug) => slug.toLowerCase()),
 });
 
 /**
