@@ -177,10 +177,7 @@ export const PriceCard = ({ price, orgSubscriptions = {} }: Props) => {
   // Paid tier without orgs: a plain link to the hub, which asks for the
   // workspace and explains a plan needs one
   const directPlanHref =
-    session &&
-    !isFreeTier &&
-    hasBilling &&
-    !session.organizations?.length
+    session && !isFreeTier && hasBilling && !session.organizations?.length
       ? planUrl()
       : "";
 
