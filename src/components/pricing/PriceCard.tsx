@@ -36,7 +36,7 @@ interface Props {
 }
 
 // Vortex tier hierarchy for upgrade logic
-const TIER_ORDER = ["free", "pro", "team", "enterprise"] as const;
+const TIER_ORDER = ["free", "pro", "team"] as const;
 type Tier = (typeof TIER_ORDER)[number];
 
 /**
@@ -52,7 +52,6 @@ export const PriceCard = ({ price, orgSubscriptions = {} }: Props) => {
   const tier = (price.metadata?.tier as Tier) ?? "free";
   const isProTier = tier === "pro";
   const isFreeTier = tier === "free";
-  const isEnterpriseTier = tier === "enterprise";
 
   // Helper to get tier from subscription
   const getOrgTier = (orgId: string): Tier => {
@@ -60,7 +59,6 @@ export const PriceCard = ({ price, orgSubscriptions = {} }: Props) => {
     if (!subscription) return "free";
     // Product name is like "Vortex Pro" or "Vortex Team"
     const productName = subscription.product?.name?.toLowerCase() ?? "";
-    if (productName.includes("enterprise")) return "enterprise";
     if (productName.includes("team")) return "team";
     if (productName.includes("pro")) return "pro";
     // Legacy: treat starter subscriptions as pro
@@ -129,12 +127,6 @@ export const PriceCard = ({ price, orgSubscriptions = {} }: Props) => {
   const newWorkspaceHref = workspacesUrl(ACCOUNT_URL, { loginHint });
 
   const handleClick = () => {
-    // Enterprise - contact sales
-    if (isEnterpriseTier) {
-      window.location.href = "https://omni.dev/contact";
-      return;
-    }
-
     if (!session) {
       // Not logged in - sign in first, redirect back to pricing with tier
       if (!hasBilling) {
@@ -178,7 +170,6 @@ export const PriceCard = ({ price, orgSubscriptions = {} }: Props) => {
   const showDropdown =
     !!session &&
     !isFreeTier &&
-    !isEnterpriseTier &&
     hasBilling &&
     !!planUrl() &&
     !!session.organizations?.length;
@@ -186,17 +177,12 @@ export const PriceCard = ({ price, orgSubscriptions = {} }: Props) => {
   // Paid tier without orgs: a plain link to the hub, which asks for the
   // workspace and explains a plan needs one
   const directPlanHref =
-    session &&
-    !isFreeTier &&
-    !isEnterpriseTier &&
-    hasBilling &&
-    !session.organizations?.length
+    session && !isFreeTier && hasBilling && !session.organizations?.length
       ? planUrl()
       : "";
 
   const getButtonContent = () => {
     if (isFreeTier) return "Get Started";
-    if (isEnterpriseTier) return "Contact Sales";
     return `Continue with ${capitalizeFirstLetter(tier)}`;
   };
 
@@ -232,21 +218,15 @@ export const PriceCard = ({ price, orgSubscriptions = {} }: Props) => {
       <CardContent className="pb-8 text-center">
         <div className="mb-8">
           <div className="flex items-baseline justify-center font-bold text-4xl">
-            {isEnterpriseTier ? (
-              <span>Custom</span>
-            ) : (
-              <Format.Number
-                value={(price.unit_amount ?? 0) / 100}
-                style="currency"
-                notation="compact"
-                currency="USD"
-              />
-            )}
-            {!isEnterpriseTier && (
-              <span className="ml-1 font-medium text-lg text-muted-foreground">
-                {price.recurring && `/workspace/${price.recurring.interval}`}
-              </span>
-            )}
+            <Format.Number
+              value={(price.unit_amount ?? 0) / 100}
+              style="currency"
+              notation="compact"
+              currency="USD"
+            />
+            <span className="ml-1 font-medium text-lg text-muted-foreground">
+              {price.recurring && `/workspace/${price.recurring.interval}`}
+            </span>
           </div>
         </div>
 

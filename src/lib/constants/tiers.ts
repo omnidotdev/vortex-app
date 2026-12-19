@@ -2,7 +2,10 @@ import capitalizeFirstLetter from "@/lib/util/capitalizeFirstLetter";
 
 import type { Price } from "@/lib/providers/billing";
 
-/** Supported billing tiers */
+/**
+ * Supported billing tiers. The catalog sells free, pro and team; `enterprise`
+ * is what vortex-api reports for a self-hosted instance with billing off
+ */
 export type Tier = "free" | "pro" | "team" | "enterprise";
 
 /** Numeric plan limits by tier */
