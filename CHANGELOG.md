@@ -1,5 +1,13 @@
 # @omnidotdev/vortex-app
 
+## 0.1.3
+
+### Patch Changes
+
+- [#156](https://github.com/omnidotdev/vortex-app/pull/156) [`cdd1ee2`](https://github.com/omnidotdev/vortex-app/commit/cdd1ee2816d9dd303b6bf76a3a8ee5df0748a0d1) Thanks [@coopbri](https://github.com/coopbri)! - A workspace address typed with capital letters, like /@Acme, now opens the workspace at its lowercase address.
+
+- [#159](https://github.com/omnidotdev/vortex-app/pull/159) [`08b9c22`](https://github.com/omnidotdev/vortex-app/commit/08b9c2266cf54e1b24f2b18e69c6292b8e997c89) Thanks [@coopbri](https://github.com/coopbri)! - The Free plan now shows unlimited users, single sign-on is no longer listed, and the pricing FAQ describes what happens to your data accurately.
+
 ## 0.1.2
 
 ### Patch Changes
