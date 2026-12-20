@@ -7,7 +7,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { appendRunEvent, runEventKey } from "@/lib/runs/runEvents";
+import {
+  appendRunEvent,
+  runEventKey,
+  runStreamUrl,
+} from "@/lib/runs/runEvents";
 import { isTerminalRunStatus, runStreamAction } from "@/lib/runs/runStatus";
 
 import type { RunStatus, RunStreamMessage } from "@/lib/runs/runStatus";
@@ -142,7 +146,7 @@ export function useWorkflowRunStream(
           headers.Authorization = `Bearer ${apiKey}`;
         }
 
-        const response = await fetch(`/api/v1/runs/${id}/stream`, {
+        const response = await fetch(runStreamUrl(id), {
           headers,
           signal: controller.signal,
         });
