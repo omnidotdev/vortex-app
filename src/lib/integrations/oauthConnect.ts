@@ -35,7 +35,10 @@ const MESSAGES = {
  *
  * The session is sent in the Authorization header of an API request, since a
  * page navigation cannot carry it. The caller then navigates to the returned
- * provider URL. Throws an `Error` with a user-facing message on failure
+ * provider URL. The request includes credentials so the browser keeps the
+ * cookie the API sets to bind the flow to this browser; without it the
+ * provider callback is refused. Throws an `Error` with a user-facing message
+ * on failure
  */
 const getOAuthAuthorizationUrl = async (
   { provider, organizationId, definitionId, returnUrl }: OAuthConnectRequest,
@@ -53,6 +56,8 @@ const getOAuthAuthorizationUrl = async (
       `${apiBaseUrl}/api/v1/oauth/${encodeURIComponent(provider)}/authorize-url`,
       {
         method: "POST",
+        // Keep the API's flow-binding cookie, which the callback checks
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
           ...(await authHeaders()),
