@@ -7,6 +7,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { appendRunEvent, runEventKey } from "@/lib/runs/runEvents";
 import { isTerminalRunStatus, runStreamAction } from "@/lib/runs/runStatus";
 
 import type { RunStatus, RunStreamMessage } from "@/lib/runs/runStatus";
@@ -188,19 +189,22 @@ export function useWorkflowRunStream(
             try {
               const parsed = JSON.parse(message) as RunStreamEvent;
 
-              // Append to event log
-              setState((prev) => ({
-                ...prev,
-                events: [...prev.events, parsed],
-              }));
+              // Log only changes, and keep the log bounded: the stream
+              // resends the whole run on every poll, and a waiting run can
+              // poll for hours
+              setState((prev) => {
+                const events = appendRunEvent(prev.events, parsed);
+                return events === prev.events ? prev : { ...prev, events };
+              });
 
-              // A full run update replaces the run; a done signal carries
-              // only the final status
+              // A full run update replaces the run when it changed; a done
+              // signal carries only the final status
               if (parsed.rowId && parsed.status) {
-                setState((prev) => ({
-                  ...prev,
-                  run: parsed as unknown as WorkflowRun,
-                }));
+                setState((prev) =>
+                  prev.run && runEventKey(prev.run) === runEventKey(parsed)
+                    ? prev
+                    : { ...prev, run: parsed as unknown as WorkflowRun },
+                );
               } else if (parsed.done && parsed.status) {
                 const status = parsed.status as RunStatus;
                 setState((prev) => ({
