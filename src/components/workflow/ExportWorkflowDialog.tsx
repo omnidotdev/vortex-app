@@ -13,13 +13,6 @@ import {
   DialogRoot,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  TabsContent,
-  TabsList,
-  TabsRoot,
-  TabsTrigger,
-} from "@/components/ui/tabs";
-import dslToTypeScript from "@/lib/workflow/dslToTypeScript";
 import { reactFlowToDsl } from "@/lib/workflow/reactFlowToDsl";
 
 import type { Edge, Node } from "reactflow";
@@ -62,7 +55,6 @@ function ExportWorkflowDialog({
   edges,
   workflowName,
 }: ExportWorkflowDialogProps) {
-  const [activeTab, setActiveTab] = useState("json");
   const [copied, setCopied] = useState(false);
 
   const dsl = useMemo(() => {
@@ -75,39 +67,21 @@ function ExportWorkflowDialog({
     return JSON.stringify(dsl, null, 2);
   }, [dsl]);
 
-  const tsOutput = useMemo(() => {
-    if (!dsl) return "";
-    return dslToTypeScript(dsl, workflowName);
-  }, [dsl, workflowName]);
-
-  const currentOutput = activeTab === "json" ? jsonOutput : tsOutput;
   const filenameSlug = toFilenameSlug(workflowName);
 
   const handleCopy = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText(currentOutput);
+      await navigator.clipboard.writeText(jsonOutput);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard access denied or unavailable
     }
-  }, [currentOutput]);
+  }, [jsonOutput]);
 
   const handleDownload = useCallback(() => {
-    if (activeTab === "json") {
-      downloadFile(jsonOutput, `${filenameSlug}.json`, "application/json");
-    } else {
-      downloadFile(tsOutput, `${filenameSlug}.ts`, "text/typescript");
-    }
-  }, [activeTab, jsonOutput, tsOutput, filenameSlug]);
-
-  // Reset copied state when switching tabs
-  const handleTabChange = useCallback((details: { value: string | null }) => {
-    if (details.value) {
-      setActiveTab(details.value);
-      setCopied(false);
-    }
-  }, []);
+    downloadFile(jsonOutput, `${filenameSlug}.json`, "application/json");
+  }, [jsonOutput, filenameSlug]);
 
   return (
     <DialogRoot open={open} onOpenChange={(e) => onOpenChange(e.open)}>
@@ -117,28 +91,13 @@ function ExportWorkflowDialog({
           <DialogHeader>
             <DialogTitle>Export Workflow</DialogTitle>
             <DialogDescription>
-              Export your workflow definition
+              Export your workflow definition as JSON
             </DialogDescription>
           </DialogHeader>
 
-          <TabsRoot value={activeTab} onValueChange={handleTabChange}>
-            <TabsList>
-              <TabsTrigger value="json">JSON</TabsTrigger>
-              <TabsTrigger value="typescript">TypeScript</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="json">
-              <pre className="max-h-[400px] overflow-y-auto rounded-md border bg-muted p-4 font-mono text-sm">
-                {jsonOutput}
-              </pre>
-            </TabsContent>
-
-            <TabsContent value="typescript">
-              <pre className="max-h-[400px] overflow-y-auto rounded-md border bg-muted p-4 font-mono text-sm">
-                {tsOutput}
-              </pre>
-            </TabsContent>
-          </TabsRoot>
+          <pre className="max-h-[400px] overflow-y-auto rounded-md border bg-muted p-4 font-mono text-sm">
+            {jsonOutput}
+          </pre>
 
           <DialogFooter>
             <Button variant="outline" size="sm" onClick={handleCopy}>
