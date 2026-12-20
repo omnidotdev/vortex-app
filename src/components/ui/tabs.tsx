@@ -6,13 +6,6 @@ import type { ComponentProps } from "react";
 
 const TabsProvider = ArkTabs.RootProvider;
 
-const TabsRoot = ({
-  className,
-  ...rest
-}: ComponentProps<typeof ArkTabs.Root>) => (
-  <ArkTabs.Root className={cn("w-full", className)} {...rest} />
-);
-
 const TabsList = ({
   className,
   ...rest
@@ -52,4 +45,4 @@ const TabsContent = ({
   />
 );
 
-export { TabsContent, TabsList, TabsProvider, TabsRoot, TabsTrigger };
+export { TabsContent, TabsList, TabsProvider, TabsTrigger };
