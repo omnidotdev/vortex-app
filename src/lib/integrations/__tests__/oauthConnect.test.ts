@@ -55,6 +55,18 @@ describe("getOAuthAuthorizationUrl", () => {
     });
   });
 
+  it("includes credentials so the browser keeps the flow-binding cookie", async () => {
+    const { fn, calls } = fakeFetch(200, {
+      url: "https://github.com/login/oauth/authorize?state=abc",
+    });
+
+    await getOAuthAuthorizationUrl(request, deps(fn));
+
+    // The API binds the flow to this browser with a cookie set on this
+    // response, and the callback refuses the flow without it
+    expect(calls[0].init?.credentials).toBe("include");
+  });
+
   it("explains the connected-account limit on a plan-limit 403", async () => {
     const { fn } = fakeFetch(403, {
       error:
