@@ -38,7 +38,7 @@ describe("appendRunEvent", () => {
   });
 
   it("does not log a stream time cap notice", () => {
-    const events = appendRunEvent([], waitingRun());
+    const events: RunStreamMessage[] = appendRunEvent([], waitingRun());
     expect(appendRunEvent(events, { timeout: true })).toBe(events);
   });
 
