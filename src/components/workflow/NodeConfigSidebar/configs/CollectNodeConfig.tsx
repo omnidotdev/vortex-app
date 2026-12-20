@@ -73,6 +73,10 @@ export const CollectNodeConfig = ({ data, onChange }: NodeConfigProps) => {
           onChange={(e) => onChange("timeout", e.target.value)}
           placeholder="e.g. 5m, 1h"
         />
+        <p className="text-muted-foreground text-xs">
+          Use ms, s, m, or h, such as 30s, 5m, or 2h. A number with no unit is
+          milliseconds
+        </p>
       </div>
 
       <div className="space-y-2">

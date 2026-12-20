@@ -8,6 +8,7 @@ import { GraphQLClient, gql } from "graphql-request";
 
 import { getAuth } from "@/lib/auth/getAuth";
 import { API_INTERNAL_GRAPHQL_URL } from "@/lib/config/env.config";
+import { isTerminalRunStatus } from "@/lib/runs/runStatus";
 
 const POLL_INTERVAL_MS = 500;
 const MAX_DURATION_MS = 5 * 60 * 1000; // 5 minutes max
@@ -87,10 +88,6 @@ async function fetchWorkflowRun(
   }
 }
 
-function isTerminalStatus(status: string): boolean {
-  return ["completed", "failed", "cancelled"].includes(status);
-}
-
 export const Route = createFileRoute("/api/runs/$runId/stream")({
   server: {
     handlers: {
@@ -149,7 +146,7 @@ export const Route = createFileRoute("/api/runs/$runId/stream")({
             sendEvent(initialRun);
 
             // If already terminal, close immediately
-            if (isTerminalStatus(initialRun.status)) {
+            if (isTerminalRunStatus(initialRun.status)) {
               if (!cancelled) controller.close();
               return;
             }
@@ -175,7 +172,7 @@ export const Route = createFileRoute("/api/runs/$runId/stream")({
 
               sendEvent(run);
 
-              if (isTerminalStatus(run.status)) {
+              if (isTerminalRunStatus(run.status)) {
                 if (!cancelled) controller.close();
                 return;
               }

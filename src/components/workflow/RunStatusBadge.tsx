@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-type RunStatus = "pending" | "running" | "completed" | "failed" | "cancelled";
+import type { RunStatus } from "@/lib/runs/runStatus";
 
 const statusConfig: Record<RunStatus, { label: string; className: string }> = {
   pending: {
@@ -13,6 +13,12 @@ const statusConfig: Record<RunStatus, { label: string; className: string }> = {
     label: "Running",
     className:
       "bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/50 dark:text-blue-300 dark:border-blue-800",
+  },
+  // Parked on a collect step until its events arrive or it times out
+  waiting: {
+    label: "Waiting",
+    className:
+      "bg-purple-100 text-purple-800 border-purple-200 dark:bg-purple-900/50 dark:text-purple-300 dark:border-purple-800",
   },
   completed: {
     label: "Completed",
