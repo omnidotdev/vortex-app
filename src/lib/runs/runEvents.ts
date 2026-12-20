@@ -8,6 +8,13 @@
 
 import type { RunStreamMessage } from "./runStatus";
 
+/**
+ * Same-origin URL of the app's run stream route (`routes/api/runs/$runId/stream`).
+ * The API serves its own stream under `/api/v1`, but the app's origin does not
+ */
+export const runStreamUrl = (runId: string): string =>
+  `/api/runs/${encodeURIComponent(runId)}/stream`;
+
 /** Most live events kept for a run; older ones drop off the top */
 export const MAX_RUN_EVENTS = 100;
 
