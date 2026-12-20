@@ -156,13 +156,14 @@ function LandingPage() {
 
             <p className="mx-auto mb-6 max-w-2xl text-lg text-muted-foreground">
               Build, deploy, and monitor workflows with a visual editor, a JSON
-              DSL, or the TypeScript SDK. Open source, self-hostable, and wired
-              to the tools you already run.
+              DSL, or the REST and GraphQL APIs. Open source, self-hostable, and
+              wired to the tools you already run.
             </p>
 
             {/* Capability line, echoing the brand mark */}
             <p className="mx-auto mb-10 font-medium text-muted-foreground/80 text-sm tracking-wide">
-              visual editor · json dsl · typescript sdk · 500+ integrations
+              visual editor · json dsl · rest and graphql apis · 500+
+              integrations
             </p>
 
             {/* CTAs */}
@@ -235,7 +236,7 @@ function LandingPage() {
                   3 ways
                 </div>
                 <div className="text-muted-foreground text-sm">
-                  Visual, JSON, or SDK
+                  Visual, JSON, or API
                 </div>
               </div>
               <div className="text-center">

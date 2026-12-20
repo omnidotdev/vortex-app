@@ -10,7 +10,7 @@ const app = {
   // vortex `icon`). Used in the "Made with <symbol> by Omni" footer credit.
   icon: "🌪️",
   description:
-    "A workflow automation platform combining a visual editor, JSON DSL, and TypeScript SDK with pluggable execution backends and 500+ integrations.",
+    "A workflow automation platform combining a visual editor, a JSON DSL, and REST and GraphQL APIs with pluggable execution backends and 500+ integrations.",
   organization: {
     name: "Omni",
     url: "https://omni.dev",
