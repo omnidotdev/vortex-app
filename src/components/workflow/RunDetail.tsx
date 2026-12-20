@@ -22,6 +22,7 @@ import { useEffect, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useWorkflowRunStream } from "@/lib/hooks/useWorkflowRunStream";
+import { isLiveRunStatus } from "@/lib/runs/runStatus";
 import { RunStatusBadge } from "./RunStatusBadge";
 import { StepLogItem } from "./StepLogItem";
 
@@ -92,8 +93,8 @@ export function RunDetail({
   apiKey,
   onStepStatusChange,
 }: RunDetailProps) {
-  // Use real-time streaming for in-progress runs
-  const isRunning = run.status === "running" || run.status === "pending";
+  // Use real-time streaming for in-progress runs, including waiting ones
+  const isRunning = isLiveRunStatus(run.status);
   const {
     run: streamedRun,
     events,

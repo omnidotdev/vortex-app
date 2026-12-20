@@ -7,6 +7,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { appendRunEvent, runEventKey } from "@/lib/runs/runEvents";
+import { isTerminalRunStatus, runStreamAction } from "@/lib/runs/runStatus";
+
+import type { RunStatus, RunStreamMessage } from "@/lib/runs/runStatus";
+
 type WorkflowStepLog = {
   rowId: string;
   stepId: string;
@@ -20,16 +25,9 @@ type WorkflowStepLog = {
   completedAt: string | null;
 };
 
-type WorkflowRunStatus =
-  | "pending"
-  | "running"
-  | "completed"
-  | "failed"
-  | "cancelled";
-
 type WorkflowRun = {
   rowId: string;
-  status: WorkflowRunStatus;
+  status: RunStatus;
   error: string | null;
   input: unknown;
   output: unknown;
@@ -42,14 +40,10 @@ type WorkflowRun = {
 };
 
 /** A single parsed SSE event from the stream */
-export type RunStreamEvent = {
-  type?: string;
-  data?: unknown;
-  status?: string;
-  done?: boolean;
-  timeout?: boolean;
-  error?: string;
-};
+export type RunStreamEvent = RunStreamMessage;
+
+/** Wait before reconnecting a stream that reached its time cap */
+const RECONNECT_DELAY_MS = 1_000;
 
 type StreamState = {
   run: WorkflowRun | null;
@@ -121,19 +115,25 @@ export function useWorkflowRunStream(
     setState((prev) => ({ ...prev, isConnected: false }));
   }, []);
 
+  // Reconnects go through a ref, so `connect` can schedule itself
+  const connectRef = useRef<
+    ((id: string, options?: { resume?: boolean }) => Promise<void>) | null
+  >(null);
+
   const connect = useCallback(
-    async (id: string) => {
+    async (id: string, { resume = false }: { resume?: boolean } = {}) => {
       // Cancel any existing connection
       disconnect();
 
       const controller = new AbortController();
       abortRef.current = controller;
 
+      // A reconnect keeps the events received so far
       setState((prev) => ({
         ...prev,
         isConnected: true,
         error: null,
-        events: [],
+        events: resume ? prev.events : [],
       }));
 
       try {
@@ -189,14 +189,33 @@ export function useWorkflowRunStream(
             try {
               const parsed = JSON.parse(message) as RunStreamEvent;
 
-              // Append to event log
-              setState((prev) => ({
-                ...prev,
-                events: [...prev.events, parsed],
-              }));
+              // Log only changes, and keep the log bounded: the stream
+              // resends the whole run on every poll, and a waiting run can
+              // poll for hours
+              setState((prev) => {
+                const events = appendRunEvent(prev.events, parsed);
+                return events === prev.events ? prev : { ...prev, events };
+              });
 
-              // Handle error events
-              if (parsed.error) {
+              // A full run update replaces the run when it changed; a done
+              // signal carries only the final status
+              if (parsed.rowId && parsed.status) {
+                setState((prev) =>
+                  prev.run && runEventKey(prev.run) === runEventKey(parsed)
+                    ? prev
+                    : { ...prev, run: parsed as unknown as WorkflowRun },
+                );
+              } else if (parsed.done && parsed.status) {
+                const status = parsed.status as RunStatus;
+                setState((prev) => ({
+                  ...prev,
+                  run: prev.run ? { ...prev.run, status } : prev.run,
+                }));
+              }
+
+              const action = runStreamAction(parsed);
+
+              if (action === "error") {
                 setState((prev) => ({
                   ...prev,
                   error: parsed.error ?? null,
@@ -206,21 +225,21 @@ export function useWorkflowRunStream(
                 return;
               }
 
-              // Handle timeout
-              if (parsed.timeout) {
-                setState((prev) => ({
-                  ...prev,
-                  error: "Stream timeout",
-                  isConnected: false,
-                }));
+              if (action === "close") {
+                setState((prev) => ({ ...prev, isConnected: false }));
                 reader.cancel();
                 return;
               }
 
-              // Close on terminal done signal
-              if (parsed.done) {
-                setState((prev) => ({ ...prev, isConnected: false }));
+              // The stream hit its time cap while the run is still in
+              // progress (a waiting run can wait for hours), so reconnect
+              if (action === "reconnect") {
                 reader.cancel();
+                setTimeout(() => {
+                  if (!controller.signal.aborted) {
+                    connectRef.current?.(id, { resume: true });
+                  }
+                }, RECONNECT_DELAY_MS);
                 return;
               }
             } catch {
@@ -243,6 +262,8 @@ export function useWorkflowRunStream(
     },
     [apiKey, disconnect],
   );
+
+  connectRef.current = connect;
 
   // Auto-connect when runId changes
   useEffect(() => {
@@ -267,9 +288,7 @@ export function useWorkflowRunStream(
     /** Whether the SSE connection is active */
     isConnected: state.isConnected,
     /** Whether the run is in a terminal state */
-    isComplete: state.run
-      ? ["completed", "failed", "cancelled"].includes(state.run.status)
-      : false,
+    isComplete: state.run ? isTerminalRunStatus(state.run.status) : false,
     /** Error message if connection failed */
     error: state.error,
     /** Manually connect to a run */

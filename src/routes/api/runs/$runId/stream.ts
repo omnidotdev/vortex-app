@@ -8,8 +8,9 @@ import { GraphQLClient, gql } from "graphql-request";
 
 import { getAuth } from "@/lib/auth/getAuth";
 import { API_INTERNAL_GRAPHQL_URL } from "@/lib/config/env.config";
+import { runEventKey, runPollIntervalMs } from "@/lib/runs/runEvents";
+import { isTerminalRunStatus } from "@/lib/runs/runStatus";
 
-const POLL_INTERVAL_MS = 500;
 const MAX_DURATION_MS = 5 * 60 * 1000; // 5 minutes max
 
 const GET_WORKFLOW_RUN_QUERY = gql`
@@ -87,10 +88,6 @@ async function fetchWorkflowRun(
   }
 }
 
-function isTerminalStatus(status: string): boolean {
-  return ["completed", "failed", "cancelled"].includes(status);
-}
-
 export const Route = createFileRoute("/api/runs/$runId/stream")({
   server: {
     handlers: {
@@ -147,9 +144,10 @@ export const Route = createFileRoute("/api/runs/$runId/stream")({
             }
 
             sendEvent(initialRun);
+            let lastSentKey = runEventKey(initialRun);
 
             // If already terminal, close immediately
-            if (isTerminalStatus(initialRun.status)) {
+            if (isTerminalRunStatus(initialRun.status)) {
               if (!cancelled) controller.close();
               return;
             }
@@ -173,19 +171,29 @@ export const Route = createFileRoute("/api/runs/$runId/stream")({
                 return;
               }
 
-              sendEvent(run);
+              // Send the run only when it changed; otherwise a comment line
+              // keeps the connection alive without adding a client event
+              const key = runEventKey(run);
+              if (key !== lastSentKey) {
+                sendEvent(run);
+                lastSentKey = key;
+              } else if (!cancelled) {
+                controller.enqueue(encoder.encode(": keepalive\n\n"));
+              }
 
-              if (isTerminalStatus(run.status)) {
+              if (isTerminalRunStatus(run.status)) {
                 if (!cancelled) controller.close();
                 return;
               }
 
-              // Schedule next poll
-              pendingTimeout = setTimeout(poll, POLL_INTERVAL_MS);
+              // A waiting run polls slowly, since it can wait for hours
+              pendingTimeout = setTimeout(poll, runPollIntervalMs(run.status));
             };
 
-            // Start polling after initial delay
-            pendingTimeout = setTimeout(poll, POLL_INTERVAL_MS);
+            pendingTimeout = setTimeout(
+              poll,
+              runPollIntervalMs(initialRun.status),
+            );
           },
 
           cancel() {
