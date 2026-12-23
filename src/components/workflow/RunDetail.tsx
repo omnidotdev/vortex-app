@@ -1,3 +1,4 @@
+import { Button } from "@omnidotdev/thornberry/button";
 import {
   ScrollArea,
   ScrollAreaContent,
@@ -20,7 +21,6 @@ import {
 } from "lucide-react";
 import { useEffect, useRef } from "react";
 
-import { Button } from "@/components/ui/button";
 import { useWorkflowRunStream } from "@/lib/hooks/useWorkflowRunStream";
 import { isLiveRunStatus } from "@/lib/runs/runStatus";
 import { RunStatusBadge } from "./RunStatusBadge";

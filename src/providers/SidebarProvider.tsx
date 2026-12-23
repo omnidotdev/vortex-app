@@ -1,3 +1,4 @@
+import { GLOBAL_HOTKEYS, useHotkey } from "@omnidotdev/thornberry/use-hotkeys";
 import { createContext, useCallback, useState } from "react";
 
 import type { PropsWithChildren } from "react";
@@ -37,6 +38,10 @@ const SidebarProvider = ({
       return next;
     });
   }, []);
+
+  // App-wide sidebar shortcut. A single key never fires while a form field has
+  // focus, so typing in any field is unaffected
+  useHotkey(GLOBAL_HOTKEYS.toggleSidebar, toggle);
 
   const open = useCallback(() => {
     setIsOpen(true);

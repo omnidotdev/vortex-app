@@ -2,6 +2,7 @@ import {
   startSignInOnce,
   validateReturnSearch,
 } from "@omnidotdev/providers/react";
+import { Button } from "@omnidotdev/thornberry/button";
 import { Link, createFileRoute, redirect } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -17,7 +18,6 @@ import {
 import { useCallback, useEffect } from "react";
 import { LuGithub as GithubIcon } from "react-icons/lu";
 
-import { Button } from "@/components/ui/button";
 import authClient from "@/lib/auth/authClient";
 import app from "@/lib/config/app.config";
 

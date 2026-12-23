@@ -4,6 +4,7 @@ import {
   useIdentitySync,
 } from "@omnidotdev/providers/react";
 import { createLowercaseRedirect } from "@omnidotdev/providers/seo";
+import { Button, buttonVariants } from "@omnidotdev/thornberry/button";
 import { LogoLockup } from "@omnidotdev/thornberry/logo-lockup";
 import {
   SheetBackdrop,
@@ -40,7 +41,6 @@ import { useEffect, useState } from "react";
 import { RiDiscordLine as DiscordIcon } from "react-icons/ri";
 
 import WorkspaceSwitcher from "@/components/layout/WorkspaceSwitcher";
-import { Button, buttonVariants } from "@/components/ui/button";
 import { followSignOut, followSwitch } from "@/lib/auth/followIdentity";
 import signOut from "@/lib/auth/signOut";
 import switchAccount from "@/lib/auth/switchAccount";
