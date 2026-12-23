@@ -97,7 +97,6 @@ export type IntegrationPatch = {
   name?: string | null | undefined;
   oauthConnectedAt?: Date | null | undefined;
   oauthStatus?: string | null | undefined;
-  rowId?: string | null | undefined;
   type?: string | null | undefined;
   updatedAt?: Date | null | undefined;
 };
@@ -130,7 +129,6 @@ export type McpServerPatch = {
   headers?: Record<string, unknown> | null | undefined;
   isEnabled?: boolean | null | undefined;
   name?: string | null | undefined;
-  rowId?: string | null | undefined;
   transport?: string | null | undefined;
   type?: string | null | undefined;
   updatedAt?: Date | null | undefined;
@@ -192,7 +190,6 @@ export type UpdateWorkflowInput = {
 /** An input for mutations affecting `Workflow` */
 export type WorkflowInput = {
   createdAt?: Date | null | undefined;
-  createdBy?: string | null | undefined;
   cronExpression?: string | null | undefined;
   definition: Record<string, unknown>;
   description?: string | null | undefined;
@@ -211,7 +208,6 @@ export type WorkflowInput = {
 /** Represents an update to a `Workflow`. Fields that are set will be updated. */
 export type WorkflowPatch = {
   createdAt?: Date | null | undefined;
-  createdBy?: string | null | undefined;
   cronExpression?: string | null | undefined;
   definition?: Record<string, unknown> | null | undefined;
   description?: string | null | undefined;
@@ -220,7 +216,6 @@ export type WorkflowPatch = {
   lastRunAt?: Date | null | undefined;
   lastRunStatus?: string | null | undefined;
   name?: string | null | undefined;
-  rowId?: string | null | undefined;
   updatedAt?: Date | null | undefined;
   version?: number | null | undefined;
   webhookSecret?: string | null | undefined;
