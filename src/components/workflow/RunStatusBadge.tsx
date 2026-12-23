@@ -1,4 +1,5 @@
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@omnidotdev/thornberry/badge";
+
 import { cn } from "@/lib/utils";
 
 import type { RunStatus } from "@/lib/runs/runStatus";

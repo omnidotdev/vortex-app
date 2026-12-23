@@ -1,3 +1,5 @@
+import { Badge } from "@omnidotdev/thornberry/badge";
+import { Button } from "@omnidotdev/thornberry/button";
 import { ScrollArea } from "@omnidotdev/thornberry/scroll-area";
 import {
   SheetBackdrop,
@@ -12,8 +14,6 @@ import {
 import { Bug, ChevronDown, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface DebugEntry {
