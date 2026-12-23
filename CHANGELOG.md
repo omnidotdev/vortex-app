@@ -1,5 +1,31 @@
 # @omnidotdev/vortex-app
 
+## 0.2.0
+
+### Minor Changes
+
+- [#163](https://github.com/omnidotdev/vortex-app/pull/163) [`5701b3a`](https://github.com/omnidotdev/vortex-app/commit/5701b3aef681b9a347a596401ae9364cdde943a3) Thanks [@coopbri](https://github.com/coopbri)! - Runs paused on a collect step now show as Waiting and keep their live updates until they finish. The collect step's timeout field also lists the units it accepts.
+
+### Patch Changes
+
+- [#162](https://github.com/omnidotdev/vortex-app/pull/162) [`a9f7bb4`](https://github.com/omnidotdev/vortex-app/commit/a9f7bb40acb798e166f6dab6ae295d7ea5f676df) Thanks [@coopbri](https://github.com/coopbri)! - Self-hosted installs no longer trust a client-sent `cf-connecting-ip` header for sign-in rate limits and session IPs. Set `TRUSTED_PROXY_HEADERS=cf-connecting-ip` when the app runs behind Cloudflare.
+
+- [#164](https://github.com/omnidotdev/vortex-app/pull/164) [`e1c6fff`](https://github.com/omnidotdev/vortex-app/commit/e1c6fffa0344bba0be02b6962fd52a57d3e3b197) Thanks [@coopbri](https://github.com/coopbri)! - The landing page, app description, and workflow export no longer offer a TypeScript SDK, which is not available. Workflows export as JSON, and the landing page points to the REST and GraphQL APIs.
+
+- [#156](https://github.com/omnidotdev/vortex-app/pull/156) [`cdd1ee2`](https://github.com/omnidotdev/vortex-app/commit/cdd1ee2816d9dd303b6bf76a3a8ee5df0748a0d1) Thanks [@coopbri](https://github.com/coopbri)! - A workspace address typed with capital letters, like /@Acme, now opens the workspace at its lowercase address.
+
+- [#161](https://github.com/omnidotdev/vortex-app/pull/161) [`607e6f3`](https://github.com/omnidotdev/vortex-app/commit/607e6f39c8687acb26e81627fb3963fda3e23e55) Thanks [@coopbri](https://github.com/coopbri)! - Starting an integration connection now keeps the cookie that ties it to your browser, which the API requires to finish the connection.
+
+- [#159](https://github.com/omnidotdev/vortex-app/pull/159) [`08b9c22`](https://github.com/omnidotdev/vortex-app/commit/08b9c2266cf54e1b24f2b18e69c6292b8e997c89) Thanks [@coopbri](https://github.com/coopbri)! - The Free plan now shows unlimited users, single sign-on is no longer listed, and the pricing FAQ describes what happens to your data accurately.
+
+- [#165](https://github.com/omnidotdev/vortex-app/pull/165) [`dcea5f2`](https://github.com/omnidotdev/vortex-app/commit/dcea5f2d2b72b8f5ec71b5bb6fcfb37e26224eff) Thanks [@coopbri](https://github.com/coopbri)! - Live updates on a run's page now connect. Before, the page requested the wrong address, so a run's status and steps did not update until the page was reloaded.
+
+- [#119](https://github.com/omnidotdev/vortex-app/pull/119) [`77afd30`](https://github.com/omnidotdev/vortex-app/commit/77afd304f908b34721d06c399fd9ebc80c3c30fa) Thanks [@coopbri](https://github.com/coopbri)! - Scrollbars are thin and muted, with the same look as every other Omni app, in light and dark.
+
+- [#119](https://github.com/omnidotdev/vortex-app/pull/119) [`77afd30`](https://github.com/omnidotdev/vortex-app/commit/77afd304f908b34721d06c399fd9ebc80c3c30fa) Thanks [@coopbri](https://github.com/coopbri)! - Buttons, badges, dialogs, menus, dropdowns, tabs, and form fields now use the shared Omni components, so they match the rest of Omni: dialogs keep a gutter on phones and scroll when tall, and confirmations name what they act on.
+
+  Press `?` anywhere, or pick "Keyboard shortcuts" in the command palette, to see every keyboard shortcut, including the workflow editor's. Press `b` to collapse or expand the sidebar.
+
 ## 0.1.2
 
 ### Patch Changes
