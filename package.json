@@ -38,7 +38,7 @@
     "@codemirror/view": "^6.43.13",
     "@omnidotdev/providers": "github:omnidotdev/providers#v0.35.0",
     "@omnidotdev/thornberry": "github:omnidotdev/thornberry#v0.19.0",
-    "@tanstack/pacer": "0.22.0",
+    "@tanstack/pacer": "0.23.1",
     "@tanstack/query-core": "^5.103.1",
     "@tanstack/react-form": "^1.33.5",
     "@tanstack/react-query": "^5.103.1",
